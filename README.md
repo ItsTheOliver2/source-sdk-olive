@@ -18,9 +18,18 @@ git clone https://github.com/ItsTheOliver2/source-sdk-olive.git
 cd source-sdk-olive
 git switch olive-dev
 ```
+
 ## Games included
 
-HL2, TF2, HL2DM and Portal game code is included.
+This fork includes game code for:
+
+- **Half-Life 2**
+- **Half-Life 2: Deathmatch**
+- **Team Fortress 2**
+
+### In development
+
+- **Portal (2007):** Portal 1 game-code integration is in progress, but it is not included in this branch yet. The Portal campaign has not been verified end-to-end. Portal's original game content is not bundled; an installed copy of Portal is required to test the integration.
 
 ## Build instructions
 
