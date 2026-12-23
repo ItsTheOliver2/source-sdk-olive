@@ -18,6 +18,9 @@ git clone https://github.com/ItsTheOliver2/source-sdk-olive.git
 cd source-sdk-olive
 git switch olive-dev
 ```
+## Games included
+
+HL2, TF2, HL2DM and Portal game code is included.
 
 ## Build instructions
 
