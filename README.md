@@ -31,6 +31,9 @@ This fork includes game code for:
 
 - **Portal (2007):** Portal 1 game-code integration is in progress, but it is not included in this branch yet. The Portal campaign has not been verified end-to-end. Portal's original game content is not bundled; an installed copy of Portal is required to test the integration.
 
+### Planned games
+We plan to support **Counter Strike Source**, **Portal 2**, **Day of Defeat: Source**, **Half-Life: Source**, **Alien Swarm**, and even more through your contributions!
+
 ## Build instructions
 
 The current build process follows the upstream Source SDK 2013 workflow. Modernization work should preserve a reproducible baseline before changing it.
