@@ -7,3 +7,17 @@ Thanks for your interest in Source SDK 2013!  When you make a contribution to th
 2.1	You may submit other materials or suggestions to Valve separate from any Contributions; 
 2.2	You will explicitly identify them as sourced from a third party and state the details of its origin;  and 
 2.3	You will include Valve with any third party licenses, terms, or other restrictions that apply, if you are aware of any. 
+
+
+Source SDK Olive — AI-assisted contributions
+
+Contributions created with AI coding tools such as ChatGPT, Claude Code, and GitHub Copilot are welcome.
+
+Contributors are responsible for reviewing and understanding their submissions. AI-assisted contributions must:
+
+- Be properly licensed and respect the licenses of the project and any third-party code.
+- Be correct, maintainable, and consistent with the project's conventions.
+- Be tested appropriately, with relevant test or build results included in the pull request description.
+- Avoid unrelated or unnecessary changes.
+
+Using AI tools is permitted, but contributors remain responsible for the code they submit.
