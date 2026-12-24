@@ -33,6 +33,7 @@ This fork includes game code for:
 
 ### Planned games
 We plan to support **Counter Strike Source**, **Portal 2**, **Day of Defeat: Source**, **Half-Life: Source**, **Alien Swarm**, and even more through your contributions!
+(note: alien swarm and portal 2 will be in a separate repository)
 
 ## Build instructions
 
