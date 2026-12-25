@@ -1,5 +1,11 @@
 # Source SDK Olive
 
+<p align="center">
+  <img src="assets/branding/olive-source-icon.svg" alt="Olive Source icon" width="128" />
+  <br />
+  <img src="assets/branding/olive-source-logo.svg" alt="Olive Source wordmark" width="456" />
+</p>
+
 **Source SDK Olive** is a modernization-focused fork of [Valve's Source SDK 2013](https://github.com/ValveSoftware/source-sdk-2013).
 
 The goal is to improve the SDK's build system, developer experience, maintainability, and game-side systems while preserving compatibility with existing Source 2013 mods wherever practical.
