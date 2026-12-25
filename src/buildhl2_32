@@ -1,0 +1,15 @@
+#!/bin/bash
+# Builds plain HL2 as Linux32 inside the Steam Runtime Scout container.
+cd "$(dirname "$0")" || exit 1
+script=$(readlink -f ./buildhl2_32)
+source "$HOME/theclones/source-sdk-olive/src/sdk_container_scout"
+
+mkdir -p "${CCACHE_DIR:-$HOME/.ccache}"
+run_in_scout "$@"
+
+# Everything below runs inside the container.
+set -o pipefail
+{
+    devtools/bin/vpc /hl2 +game /mksln games &&
+    make -f games.mak CFG=release GCC_VER=-4.8 -j2
+} 2>&1 | tee buildhl2_32.log

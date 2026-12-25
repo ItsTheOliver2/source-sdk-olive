@@ -1,0 +1,15 @@
+#!/bin/bash
+# Builds Portal as Linux32 inside the Steam Runtime Scout container.
+cd "$(dirname "$0")" || exit 1
+script=$(readlink -f ./buildportal32_sp)
+source "$HOME/theclones/source-sdk-olive/src/sdk_container_scout"
+
+mkdir -p "${CCACHE_DIR:-$HOME/.ccache}"
+run_in_scout "$@"
+
+# Everything below runs inside the container.
+set -o pipefail
+{
+    devtools/bin/vpc /portal +game /mksln games_portal &&
+    make -k -f games_portal.mak CFG=release GCC_VER=-4.8 -j2
+} 2>&1 | tee buildportal32_sp.log
