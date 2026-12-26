@@ -7,10 +7,10 @@ REPO = os.path.dirname(os.path.abspath(__file__))
 if os.name == 'nt':
     import winreg
     try:
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r'Software\\Valve\\Steam') as key:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r'Software\Valve\Steam') as key:
             steam_root = winreg.QueryValueEx(key, 'SteamPath')[0]
     except OSError:
-        steam_root = os.path.join(os.environ.get('PROGRAMFILES(X86)', r'C:\\Program Files (x86)'), 'Steam')
+        steam_root = os.path.join(os.environ.get('PROGRAMFILES(X86)', r'C:\Program Files (x86)'), 'Steam')
     STEAM = os.path.join(steam_root, 'steamapps', 'common')
 else:
     STEAM = os.path.expanduser('~/.local/share/Steam/steamapps/common')
@@ -149,7 +149,7 @@ def manifest(folders, wanted, title, extra=()):
 
 def choose_build_mode():
     """Choose the native binary format for this platform."""
-    print('\\nBuild format:')
+    print('\nBuild format:')
     print('  1) DLL (Windows)')
     print('  2) SO  (Linux)')
     choice = input('Choose [1]: ').strip() or '1'
@@ -253,7 +253,7 @@ def main():
     if code:
         log = 'src/buildhl2_32.log' if build_mode == 'so' else 'the MSBuild output above'
         sys.exit(f'BUILD FAILED. Check {log}.')
-    print(f'\\nDone ({build_mode.upper()} build). Run:\\nsteam -applaunch 243730 -game "{MOD}" -console -condebug')
+    print(f'\nDone ({build_mode.upper()} build). Run:\nsteam -applaunch 243730 -game "{MOD}" -console -condebug')
 
 if __name__ == '__main__':
     main()
