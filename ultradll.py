@@ -4,7 +4,16 @@ The first game you pick wins when two have a source file with the same name."""
 import glob, os, re, shutil, struct, subprocess, sys
 
 REPO = os.path.dirname(os.path.abspath(__file__))
-STEAM = os.path.expanduser('~/.local/share/Steam/steamapps/common')
+if os.name == 'nt':
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r'Software\\Valve\\Steam') as key:
+            steam_root = winreg.QueryValueEx(key, 'SteamPath')[0]
+    except OSError:
+        steam_root = os.path.join(os.environ.get('PROGRAMFILES(X86)', r'C:\\Program Files (x86)'), 'Steam')
+    STEAM = os.path.join(steam_root, 'steamapps', 'common')
+else:
+    STEAM = os.path.expanduser('~/.local/share/Steam/steamapps/common')
 SDK = STEAM + '/Source SDK Base 2013 Singleplayer'
 SRC = REPO + '/src'
 MOD = REPO + '/game/mod_ultra'
@@ -242,8 +251,9 @@ def main():
         clean_objects()  # so later mod_hl2 builds don't reuse these objects
 
     if code:
-        sys.exit('BUILD FAILED. The log is at src/buildhl2_32.log')
-    print(f'\nDone. Run:\nsteam -applaunch 243730 -game "{MOD}" -console -condebug')
+        log = 'src/buildhl2_32.log' if build_mode == 'so' else 'the MSBuild output above'
+        sys.exit(f'BUILD FAILED. Check {log}.')
+    print(f'\\nDone ({build_mode.upper()} build). Run:\\nsteam -applaunch 243730 -game "{MOD}" -console -condebug')
 
 if __name__ == '__main__':
     main()
