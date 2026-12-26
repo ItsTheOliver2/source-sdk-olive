@@ -191,7 +191,7 @@ void CNPC_HAssassin::Precache()
 
 	PrecacheModel("models/hl1/hassassin.mdl");
 
-	UTIL_PrecacheOther( "npc_handgrenade" );
+	UTIL_PrecacheOther( "grenade_hand_hl1" );
 
 	PrecacheScriptSound( "HAssassin.Shot" );
 	PrecacheScriptSound( "HAssassin.Beamsound" );
