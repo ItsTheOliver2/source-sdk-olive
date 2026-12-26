@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""UltraDLL: pick game code, build one client.so/server.so into game/mod_ultra.
+"""UltraDLL: pick game code, build DLL or SO outputs into game/mod_ultra.
 The first game you pick wins when two have a source file with the same name."""
 import glob, os, re, shutil, struct, subprocess, sys
 
@@ -138,6 +138,21 @@ def manifest(folders, wanted, title, extra=()):
     lines = ''.join(f'\t"{k}"\t"{p}"\n' for k, p in entries)
     return title + '\n{\n' + lines + '}\n'
 
+def choose_build_mode():
+    """Choose the native binary format for this platform."""
+    print('\\nBuild format:')
+    print('  1) DLL (Windows)')
+    print('  2) SO  (Linux)')
+    choice = input('Choose [1]: ').strip() or '1'
+    if choice not in ('1', '2'):
+        sys.exit('invalid build format')
+    mode = 'dll' if choice == '1' else 'so'
+    if mode == 'dll' and os.name != 'nt':
+        sys.exit('DLL mode requires Windows. Run ultradll.py from Windows to use src/buildhl2_32.bat; choose SO mode on Linux.')
+    if mode == 'so' and os.name == 'nt':
+        sys.exit('SO mode requires Linux. Run ultradll.py on Linux to use src/buildhl2_32.')
+    return mode
+
 def choose():
     print('UltraDLL\n')
     for key, (name, _, folders) in GAMES.items():
@@ -197,6 +212,7 @@ def clean_objects():
 
 def main():
     picks = choose()
+    build_mode = choose_build_mode()
     css = '4' in picks
     projects = list(dict.fromkeys(GAMES[p][1] for p in picks if p != '4')) or ['hl2']
     if css and not os.path.exists(SRC + '/game/shared/hl2/weapon_css_base.h'):
@@ -215,7 +231,10 @@ def main():
             with open(path, 'w', encoding='latin1') as f:
                 f.write(text)
         clean_objects()
-        code = subprocess.run(['./buildhl2_32'], cwd=SRC).returncode
+        if build_mode == 'dll':
+            code = subprocess.run(['cmd', '/c', 'buildhl2_32.bat'], cwd=SRC).returncode
+        else:
+            code = subprocess.run(['./buildhl2_32'], cwd=SRC).returncode
     finally:
         for path, body in saved.items():
             with open(path, 'wb') as f:
