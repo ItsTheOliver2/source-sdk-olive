@@ -33,12 +33,14 @@ This fork includes game code for:
 - **Half-Life 2: Deathmatch**
 - **Team Fortress 2**
 
+**Feature branch:** Portal (2007) and **Counter-Strike: Source (CS:S)** integration are available on the [portal-singleplayer branch](https://github.com/ItsTheOliver2/source-sdk-olive/tree/portal-singleplayer). They have not yet been merged into olive-dev.
+
 ### In development
 
-- **Portal (2007):** Portal 1 game-code integration is in progress, but it is not included in this branch yet. The Portal campaign has not been verified end-to-end. Portal's original game content is not bundled; an installed copy of Portal is required to test the integration.
+- **Portal (2007):** The Portal integration is on the portal-singleplayer feature branch. The Portal campaign has not yet been verified end-to-end. Portal's original game content is not bundled; an installed copy of Portal is required to test the integration.
 
 ### Planned games
-We plan to support **Counter Strike Source**, **Portal 2**, **Day of Defeat: Source**, **Half-Life: Source**, **Alien Swarm**, and even more through your contributions!
+We plan to support **Portal 2**, **Day of Defeat: Source**, **Half-Life: Source**, **Alien Swarm**, and even more through your contributions!
 (note: alien swarm and portal 2 will be in a separate repository)
 
 ## Build instructions
