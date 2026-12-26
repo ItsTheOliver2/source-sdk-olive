@@ -1307,7 +1307,7 @@ static void TraceCollideAgainstBBox( const CPhysCollide *pCollide, const Vector 
 
 //---------------------------------------------
 
-#include "player_pickup_hl1.h"
+#include "player_pickup.h"
 #include "props.h"
 #include "vphysics/friction.h"
 #include "physics_saverestore.h"
