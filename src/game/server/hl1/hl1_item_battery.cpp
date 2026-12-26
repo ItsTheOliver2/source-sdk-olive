@@ -73,6 +73,6 @@ public:
 	}
 };
 
-LINK_ENTITY_TO_CLASS(item_battery, CItemBattery);
-PRECACHE_REGISTER(item_battery);
+LINK_ENTITY_TO_CLASS(item_battery_hl1, CItemBattery);
+PRECACHE_REGISTER(item_battery_hl1);
 

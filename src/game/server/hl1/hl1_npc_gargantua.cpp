@@ -151,10 +151,10 @@ BEGIN_DATADESC(CStomp)
 	DEFINE_FIELD( m_pOwner, FIELD_CLASSPTR ),
 END_DATADESC()
 
-LINK_ENTITY_TO_CLASS( garg_stomp, CStomp );
+LINK_ENTITY_TO_CLASS( garg_stomp_hl1, CStomp );
 CStomp *CStomp::StompCreate( Vector &origin, Vector &end, float speed, CBaseEntity* pOwner )
 {
-	CStomp *pStomp = (CStomp*)CreateEntityByName( "garg_stomp" );
+	CStomp *pStomp = (CStomp*)CreateEntityByName( "garg_stomp_hl1" );
 
 	pStomp->SetAbsOrigin( origin );
 	Vector dir = (end - origin);
@@ -184,7 +184,7 @@ void CStomp::Spawn( void )
 	Precache();
 
 	SetNextThink( gpGlobals->curtime );
-	SetClassname( "garg_stomp" );
+	SetClassname( "garg_stomp_hl1" );
 	m_flDmgTime = gpGlobals->curtime;
 
 	m_uiFramerate = 30;

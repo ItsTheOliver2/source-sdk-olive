@@ -1,5 +1,5 @@
 #include "cbase.h"
-#include "hl1mp_gamerules.h"
+#include "hl1mp_gamerules_hl1.h"
 #include "viewport_panel_names.h"
 #include "gameeventdefs.h"
 #include <KeyValues.h>
@@ -56,7 +56,7 @@ BEGIN_NETWORK_TABLE_NOBASE( CHL1MPRules, DT_HL1MPRules )
 END_NETWORK_TABLE()
 
 
-LINK_ENTITY_TO_CLASS( hl1mp_gamerules, CHL1MPGameRulesProxy );
+LINK_ENTITY_TO_CLASS( hl1mp_gamerules_hl1, CHL1MPGameRulesProxy );
 IMPLEMENT_NETWORKCLASS_ALIASED( HL1MPGameRulesProxy, DT_HL1MPGameRulesProxy )
 
 
@@ -210,7 +210,7 @@ void CHL1MPRules::CreateStandardEntities( void )
 #ifdef _DEBUG
 	CBaseEntity *pEnt = 
 #endif
-	CBaseEntity::Create( "hl1mp_gamerules", vec3_origin, vec3_angle );
+	CBaseEntity::Create( "hl1mp_gamerules_hl1", vec3_origin, vec3_angle );
 	Assert( pEnt );
 #endif
 }

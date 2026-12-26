@@ -536,7 +536,7 @@ void CNPC_HAssassin::HandleAnimEvent( animevent_t *pEvent )
 
 			GetAttachment( "grenadehand", vTossPos, vAngles );
 
-			CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand", vTossPos, vec3_angle );
+			CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand_hl1", vTossPos, vec3_angle );
 			if ( pGrenade )
 			{
 				pGrenade->ShootTimed( this, m_vecTossVelocity, 2.0 );

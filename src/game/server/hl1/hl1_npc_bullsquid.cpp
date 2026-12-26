@@ -119,7 +119,7 @@ private:
 
 };
 
-LINK_ENTITY_TO_CLASS( squidspit, CSquidSpit );
+LINK_ENTITY_TO_CLASS( squidspit_hl1, CSquidSpit );
 
 BEGIN_DATADESC( CSquidSpit )
 	DEFINE_FIELD( m_nSquidSpitSprite, FIELD_INTEGER ),
@@ -141,7 +141,7 @@ void CSquidSpit:: Spawn( void )
 	Precache();
 
 	SetMoveType ( MOVETYPE_FLY );
-	SetClassname( "squidspit" );
+	SetClassname( "squidspit_hl1" );
 	
 	SetSolid( SOLID_BBOX );
 
@@ -158,7 +158,7 @@ void CSquidSpit:: Spawn( void )
 
 void CSquidSpit::Shoot( CBaseEntity *pOwner, Vector vecStart, Vector vecVelocity )
 {
-	CSquidSpit *pSpit = CREATE_ENTITY( CSquidSpit, "squidspit" );
+	CSquidSpit *pSpit = CREATE_ENTITY( CSquidSpit, "squidspit_hl1" );
 	pSpit->Spawn();
 	
 	UTIL_SetOrigin( pSpit, vecStart );

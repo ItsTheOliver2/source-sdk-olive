@@ -129,7 +129,7 @@ public:
 	CSprite* pSprite;
 };
 
-LINK_ENTITY_TO_CLASS( bmortar, CBMortar );
+LINK_ENTITY_TO_CLASS( bmortar_hl1, CBMortar );
 
 BEGIN_DATADESC( CBMortar )
 	DEFINE_FIELD( m_maxFrame, FIELD_INTEGER ),
@@ -167,7 +167,7 @@ public:
 	COutputEvent m_OnAnimationEvent;
 };
 
-LINK_ENTITY_TO_CLASS( info_bigmomma, CInfoBM );
+LINK_ENTITY_TO_CLASS( info_bigmomma_hl1, CInfoBM );
 
 BEGIN_DATADESC( CInfoBM )
 	DEFINE_FIELD( m_flRadius, FIELD_FLOAT ),
@@ -264,7 +264,7 @@ public:
 	{
 		CInfoBM *pTarget = (CInfoBM*)GetTarget();
 
-		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma" ) )
+		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma_hl1" ) )
 		{
 			return STRING( pTarget->m_iszReachSequence );	// netname holds node sequence
 		}
@@ -277,7 +277,7 @@ public:
 	{
 		CInfoBM *pTarget = (CInfoBM *)GetTarget();
 
-		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma" ) )
+		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma_hl1" ) )
 		{
 			return STRING( pTarget->m_iszPreSequence );
 		}
@@ -288,7 +288,7 @@ public:
 	{
 		CInfoBM *pTarget = (CInfoBM *)GetTarget();
 
-		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma" ) )
+		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma_hl1" ) )
 		{
 			return pTarget->m_flDelay;	// Speed holds node delay
 		}
@@ -299,7 +299,7 @@ public:
 	{
 		CInfoBM *pTarget = (CInfoBM *)GetTarget();
 
-		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma" ) )
+		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma_hl1" ) )
 		{
 			return pTarget->m_flRadius;	// Scale holds node delay
 		}
@@ -1137,7 +1137,7 @@ void MortarSpray( const Vector &position, const Vector &direction, int spriteMod
 void CBMortar:: Spawn( void )
 {
 	SetMoveType( MOVETYPE_FLYGRAVITY );
-	SetClassname( "bmortar" );
+	SetClassname( "bmortar_hl1" );
 	
 	SetSolid( SOLID_BBOX );
 
@@ -1186,7 +1186,7 @@ void CBMortar::Animate( void )
 
 CBMortar *CBMortar::Shoot( CBaseEntity *pOwner, Vector vecStart, Vector vecVelocity )
 {
-	CBMortar *pSpit = CREATE_ENTITY( CBMortar, "bmortar" ); 
+	CBMortar *pSpit = CREATE_ENTITY( CBMortar, "bmortar_hl1" ); 
 	pSpit->Spawn();
 	
 	UTIL_SetOrigin( pSpit, vecStart );

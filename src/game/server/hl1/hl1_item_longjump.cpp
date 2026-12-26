@@ -57,5 +57,5 @@ public:
 	}
 };
 
-LINK_ENTITY_TO_CLASS( item_longjump, CItemLongJump );
-PRECACHE_REGISTER(item_longjump);
+LINK_ENTITY_TO_CLASS( item_longjump_hl1, CItemLongJump );
+PRECACHE_REGISTER(item_longjump_hl1);

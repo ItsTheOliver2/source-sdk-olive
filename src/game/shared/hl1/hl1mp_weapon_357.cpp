@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose:		357 - hand gun
 //
@@ -73,9 +73,9 @@ BEGIN_PREDICTION_DATA( CWeapon357 )
 #endif
 END_PREDICTION_DATA()
 
-LINK_ENTITY_TO_CLASS( weapon_357, CWeapon357 );
+LINK_ENTITY_TO_CLASS( weapon_hl1_357, CWeapon357 );
 
-PRECACHE_WEAPON_REGISTER( weapon_357 );
+PRECACHE_WEAPON_REGISTER( weapon_hl1_357 );
 
 //IMPLEMENT_SERVERCLASS_ST( CWeapon357, DT_Weapon357 )
 //END_SEND_TABLE()
@@ -101,7 +101,7 @@ void CWeapon357::Precache( void )
 	BaseClass::Precache();
 
 #ifndef CLIENT_DLL
-	UTIL_PrecacheOther( "ammo_357" );
+	UTIL_PrecacheOther( "ammo_357_hl1" );
 #endif
 }
 

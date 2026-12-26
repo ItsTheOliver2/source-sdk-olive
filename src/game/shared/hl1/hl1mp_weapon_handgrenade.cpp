@@ -40,7 +40,7 @@ extern ConVar sk_plr_dmg_grenade;
 //-----------------------------------------------------------------------------
 // CHandGrenade
 //-----------------------------------------------------------------------------
-LINK_ENTITY_TO_CLASS( grenade_hand, CHandGrenade );
+LINK_ENTITY_TO_CLASS( grenade_hand_hl1, CHandGrenade );
 
 BEGIN_DATADESC( CHandGrenade )
 	DEFINE_ENTITYFUNC( BounceTouch ),
@@ -245,9 +245,9 @@ BEGIN_PREDICTION_DATA( CWeaponHandGrenade )
 #endif
 END_PREDICTION_DATA()
 
-LINK_ENTITY_TO_CLASS( weapon_handgrenade, CWeaponHandGrenade );
+LINK_ENTITY_TO_CLASS( weapon_hl1_handgrenade, CWeaponHandGrenade );
 
-PRECACHE_WEAPON_REGISTER( weapon_handgrenade );
+PRECACHE_WEAPON_REGISTER( weapon_hl1_handgrenade );
 
 //IMPLEMENT_SERVERCLASS_ST( CWeaponHandGrenade, DT_WeaponHandGrenade )
 //END_SEND_TABLE()
@@ -270,7 +270,7 @@ CWeaponHandGrenade::CWeaponHandGrenade( void )
 void CWeaponHandGrenade::Precache( void )
 {
 #ifndef CLIENT_DLL
-	UTIL_PrecacheOther( "grenade_hand" );
+	UTIL_PrecacheOther( "grenade_hand_hl1" );
 #endif
 
 	BaseClass::Precache();
@@ -341,7 +341,7 @@ void CWeaponHandGrenade::WeaponIdle( void )
 		QAngle angles;
 		VectorAngles( vecThrow, angles );
 #ifndef CLIENT_DLL
-		CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand", vecSrc, angles );
+		CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand_hl1", vecSrc, angles );
 		if ( pGrenade )
 		{
 			// always explode 3 seconds after the pin was pulled

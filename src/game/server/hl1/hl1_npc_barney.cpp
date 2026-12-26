@@ -102,7 +102,7 @@ void CNPC_Barney::Spawn()
 {
 	Precache( );
 
-	SetModel( "models/barney.mdl");
+	SetModel( "models/hl1/barney.mdl");
 
 	SetRenderColor( 255, 255, 255, 255 );
 	
@@ -138,7 +138,7 @@ void CNPC_Barney::Precache()
 {
 	m_iAmmoType = GetAmmoDef()->Index("9mmRound");
 
-	PrecacheModel("models/barney.mdl");
+	PrecacheModel("models/hl1/barney.mdl");
 
 	PrecacheScriptSound( "Barney.FirePistol" );
 	PrecacheScriptSound( "Barney.Pain" );
@@ -458,7 +458,7 @@ void CNPC_Barney::Event_Killed( const CTakeDamageInfo &info )
 		GetAttachment( "0", vecGunPos, angGunAngles );
 		
 		angGunAngles.y += 180;
-		pGun = DropItem( "weapon_glock", vecGunPos, angGunAngles );
+		pGun = DropItem( "weapon_hl1_glock", vecGunPos, angGunAngles );
 	}
 
 	SetUse( NULL );	
@@ -917,8 +917,8 @@ END_DATADESC()
 //=========================================================
 void CNPC_DeadBarney::Spawn( void )
 {
-	PrecacheModel("models/barney.mdl");
-	SetModel( "models/barney.mdl");
+	PrecacheModel("models/hl1/barney.mdl");
+	SetModel( "models/hl1/barney.mdl");
 
 	ClearEffects();
 	SetSequence( 0 );

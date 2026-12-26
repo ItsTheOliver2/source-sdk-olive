@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose:		Hornetgun
 //
@@ -84,9 +84,9 @@ BEGIN_PREDICTION_DATA( CWeaponHgun )
 #endif
 END_PREDICTION_DATA()
 
-LINK_ENTITY_TO_CLASS( weapon_hornetgun, CWeaponHgun );
+LINK_ENTITY_TO_CLASS( weapon_hl1_hornetgun, CWeaponHgun );
 
-PRECACHE_WEAPON_REGISTER( weapon_hornetgun );
+PRECACHE_WEAPON_REGISTER( weapon_hl1_hornetgun );
 
 //IMPLEMENT_SERVERCLASS_ST( CWeaponHgun, DT_WeaponHgun )
 //END_SEND_TABLE()
@@ -114,7 +114,7 @@ CWeaponHgun::CWeaponHgun( void )
 void CWeaponHgun::Precache( void )
 {
 #ifndef CLIENT_DLL
-	UTIL_PrecacheOther( "hornet" );
+	UTIL_PrecacheOther( "hornet_hl1" );
 #endif
 
 	BaseClass::Precache();
@@ -152,7 +152,7 @@ void CWeaponHgun::PrimaryAttack( void )
 	VectorAngles( vForward, vecAngles );
 
 #if !defined(CLIENT_DLL)
-	CBaseEntity *pHornet = CBaseEntity::Create( "hornet", pPlayer->Weapon_ShootPosition() + vForward * 16 + vRight * 8 + vUp * -12, vecAngles, pPlayer );
+	CBaseEntity *pHornet = CBaseEntity::Create( "hornet_hl1", pPlayer->Weapon_ShootPosition() + vForward * 16 + vRight * 8 + vUp * -12, vecAngles, pPlayer );
 	pHornet->SetAbsVelocity( vForward * 300 );
 #endif
 
@@ -245,7 +245,7 @@ void CWeaponHgun::SecondaryAttack( void )
 #ifdef CLIENT_DLL
 	pHornet = NULL;
 #else
-	pHornet = CBaseEntity::Create( "hornet", vecSrc, vecAngles, pPlayer );
+	pHornet = CBaseEntity::Create( "hornet_hl1", vecSrc, vecAngles, pPlayer );
 	pHornet->SetAbsVelocity( vForward * 1200 );
 	pHornet->SetThink( &CNPC_Hornet::StartDart );
 #endif

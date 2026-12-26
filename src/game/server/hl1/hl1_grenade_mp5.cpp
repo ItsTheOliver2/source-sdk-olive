@@ -33,7 +33,7 @@ BEGIN_DATADESC( CGrenadeMP5 )
 	DEFINE_FIELD( m_fSpawnTime, FIELD_TIME ),
 END_DATADESC()
 
-LINK_ENTITY_TO_CLASS( grenade_mp5, CGrenadeMP5 );
+LINK_ENTITY_TO_CLASS( grenade_mp5_hl1, CGrenadeMP5 );
 
 void CGrenadeMP5::Spawn( void )
 {

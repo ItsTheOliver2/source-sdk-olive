@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose:		Egon
 //
@@ -114,8 +114,8 @@ END_NETWORK_TABLE()
 BEGIN_PREDICTION_DATA( CWeaponEgon )
 END_PREDICTION_DATA()
 
-LINK_ENTITY_TO_CLASS( weapon_egon, CWeaponEgon );
-PRECACHE_WEAPON_REGISTER( weapon_egon );
+LINK_ENTITY_TO_CLASS( weapon_hl1_egon, CWeaponEgon );
+PRECACHE_WEAPON_REGISTER( weapon_hl1_egon );
 
 /*
 IMPLEMENT_SERVERCLASS_ST( CWeaponEgon, DT_WeaponEgon )

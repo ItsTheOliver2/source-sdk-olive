@@ -341,8 +341,8 @@ void CNPC_HGrunt::Precache()
 
 	BaseClass::Precache();
 
-	UTIL_PrecacheOther( "grenade_hand" );
-	UTIL_PrecacheOther( "grenade_mp5" );
+	UTIL_PrecacheOther( "grenade_hand_hl1" );
+	UTIL_PrecacheOther( "grenade_mp5_hl1" );
 }	
 
 //=========================================================
@@ -1047,11 +1047,11 @@ void CNPC_HGrunt::Event_Killed( const CTakeDamageInfo &info )
 	// now spawn a gun.
 	if (FBitSet( m_iWeapons, HGRUNT_SHOTGUN ))
 	{
-		 DropItem( "weapon_shotgun", vecGunPos, vecGunAngles );
+		 DropItem( "weapon_hl1_shotgun", vecGunPos, vecGunAngles );
 	}
 	else
 	{
-		 DropItem( "weapon_mp5", vecGunPos, vecGunAngles );
+		 DropItem( "weapon_hl1_mp5", vecGunPos, vecGunAngles );
 	}
 
 	if (FBitSet( m_iWeapons, HGRUNT_GRENADELAUNCHER ))
@@ -1085,7 +1085,7 @@ void CNPC_HGrunt::HandleAnimEvent( animevent_t *pEvent )
 
 		case HGRUNT_AE_GREN_TOSS:
 		{
-			CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand", GetAbsOrigin() + Vector(0,0,60), vec3_angle );
+			CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand_hl1", GetAbsOrigin() + Vector(0,0,60), vec3_angle );
 			if ( pGrenade )
 			{
 				pGrenade->ShootTimed( this, m_vecTossVelocity, 3.5 );
@@ -1108,7 +1108,7 @@ void CNPC_HGrunt::HandleAnimEvent( animevent_t *pEvent )
 
 			GetAttachment( "0", vecSrc, angAngles );
 		
-			CGrenadeMP5 * m_pMyGrenade = (CGrenadeMP5*)Create( "grenade_mp5", vecSrc, angAngles, this );
+			CGrenadeMP5 * m_pMyGrenade = (CGrenadeMP5*)Create( "grenade_mp5_hl1", vecSrc, angAngles, this );
 			m_pMyGrenade->SetAbsVelocity( m_vecTossVelocity );
 			m_pMyGrenade->SetLocalAngularVelocity( QAngle( random->RandomFloat( -100, -500 ), 0, 0 ) );
 			m_pMyGrenade->SetMoveType( MOVETYPE_FLYGRAVITY ); 
@@ -1128,7 +1128,7 @@ void CNPC_HGrunt::HandleAnimEvent( animevent_t *pEvent )
 
 		case HGRUNT_AE_GREN_DROP:
 		{
-			CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand", Weapon_ShootPosition(), vec3_angle );
+			CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand_hl1", Weapon_ShootPosition(), vec3_angle );
 			if ( pGrenade )
 			{
 				pGrenade->ShootTimed( this, m_vecTossVelocity, 3.5 );

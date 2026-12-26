@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -45,7 +45,7 @@ public:
 	DECLARE_DATADESC();
 };
 
-LINK_ENTITY_TO_CLASS( speaker, CSpeaker );
+LINK_ENTITY_TO_CLASS( speaker_hl1, CSpeaker );
 
 BEGIN_DATADESC( CSpeaker )
 	DEFINE_FIELD( m_preset, FIELD_INTEGER ),

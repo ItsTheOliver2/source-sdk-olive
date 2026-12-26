@@ -274,8 +274,8 @@ void CNPC_Controller::Precache()
 
 	PrecacheModel( "sprites/xspark4.vmt");
 
-	UTIL_PrecacheOther( "controller_energy_ball" );	
-	UTIL_PrecacheOther( "controller_head_ball" );
+	UTIL_PrecacheOther( "controller_energy_ball_hl1" );	
+	UTIL_PrecacheOther( "controller_head_ball_hl1" );
 
 	PrecacheScriptSound( "Controller.Pain" );
 	PrecacheScriptSound( "Controller.Alert" );
@@ -421,7 +421,7 @@ void CNPC_Controller::HandleAnimEvent( animevent_t *pEvent )
 			CBroadcastRecipientFilter filter;
 			te->DynamicLight( filter, 0.0, &vecStart, 255, 192, 64, 0, 1 /*radius*/, 0.1, 32 );
 
-			CAI_BaseNPC *pBall = (CAI_BaseNPC*)Create( "controller_head_ball", vecStart, angleGun );
+			CAI_BaseNPC *pBall = (CAI_BaseNPC*)Create( "controller_head_ball_hl1", vecStart, angleGun );
 
 			pBall->SetAbsVelocity( Vector(0,0,32) );
 			pBall->SetEnemy( GetEnemy() );
@@ -666,7 +666,7 @@ void CNPC_Controller::RunTask ( const Task_t *pTask )
 				vecDir = vecDir + Vector( random->RandomFloat( -delta, delta ), random->RandomFloat( -delta, delta ), random->RandomFloat( -delta, delta ) ) * sk_controller_speedball.GetFloat();
 
 				vecSrc = vecSrc + vecDir * (gpGlobals->curtime - m_flShootTime);
-				CAI_BaseNPC *pBall = (CAI_BaseNPC*)Create( "controller_energy_ball", vecSrc, GetAbsAngles(), this );
+				CAI_BaseNPC *pBall = (CAI_BaseNPC*)Create( "controller_energy_ball_hl1", vecSrc, GetAbsAngles(), this );
 				pBall->SetAbsVelocity( vecDir );
 
 //				DevMsg( 2, "controller shooting energy ball\n" );
@@ -1043,7 +1043,7 @@ void CNPC_Controller::MoveToTarget( float flInterval, const Vector &vecMoveTarge
 // Controller bouncy ball attack
 //=========================================================
 
-LINK_ENTITY_TO_CLASS( controller_head_ball, CNPC_ControllerHeadBall );
+LINK_ENTITY_TO_CLASS( controller_head_ball_hl1, CNPC_ControllerHeadBall );
 
 BEGIN_DATADESC( CNPC_ControllerHeadBall )
 
@@ -1209,7 +1209,7 @@ void CNPC_ControllerHeadBall::KillThink( void )
 // Controller Zap attack
 //=========================================================
 
-LINK_ENTITY_TO_CLASS( controller_energy_ball, CNPC_ControllerZapBall );
+LINK_ENTITY_TO_CLASS( controller_energy_ball_hl1, CNPC_ControllerZapBall );
 
 BEGIN_DATADESC( CNPC_ControllerZapBall )
 

@@ -66,7 +66,7 @@ ConVar player_showpredictedposition_timestep( "player_showpredictedposition_time
 
 ConVar sv_hl1_allowpickup( "sv_hl1_allowpickup", "0" );
 
-LINK_ENTITY_TO_CLASS( player, CHL1_Player );
+LINK_ENTITY_TO_CLASS( player_hl1, CHL1_Player );
 PRECACHE_REGISTER(player);
 
 BEGIN_DATADESC( CHL1_Player )
@@ -542,6 +542,7 @@ void CHL1_Player::Spawn(void)
 		SetModel( "models/hl1/player.mdl" );
 
 	BaseClass::Spawn();
+	SetClassname( "player_hl1" );
 
 	//
 	// Our player movement speed is set once here. This will override the cl_xxxx

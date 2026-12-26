@@ -33,8 +33,8 @@ private:
 	string_t	m_rgiszAmmo[MAX_AMMO_SLOTS];	// ammo names
 	int			m_rgAmmo[MAX_AMMO_SLOTS];		// ammo quantities
 };
-LINK_ENTITY_TO_CLASS(weaponbox, CWeaponBox);
-PRECACHE_REGISTER(weaponbox);
+LINK_ENTITY_TO_CLASS(weaponbox_hl1, CWeaponBox);
+PRECACHE_REGISTER(weaponbox_hl1);
 
 BEGIN_DATADESC( CWeaponBox )
 	DEFINE_ARRAY( m_rgiszAmmo, FIELD_STRING, MAX_AMMO_SLOTS ),
@@ -91,7 +91,7 @@ void CWeaponBox::BoxTouch( CBaseEntity *pOther )
 
 	if ( !pOther->IsPlayer() )
 	{
-		// only players may touch a weaponbox.
+		// only players may touch a weaponbox_hl1.
 		return;
 	}
 
@@ -112,7 +112,7 @@ void CWeaponBox::BoxTouch( CBaseEntity *pOther )
 			// there's some ammo of this type. 
 			pPlayer->GiveAmmo( m_rgAmmo[ i ], (char *)STRING( m_rgiszAmmo[ i ] ) );
 
-			// now empty the ammo from the weaponbox since we just gave it to the player
+			// now empty the ammo from the weaponbox_hl1 since we just gave it to the player
 			m_rgiszAmmo[ i ]	= NULL_STRING;
 			m_rgAmmo[ i ]		= 0;
 		}

@@ -46,8 +46,8 @@ public:
 		return false;
 	}
 };
-LINK_ENTITY_TO_CLASS(ammo_crossbow, CCrossbowAmmo);
-PRECACHE_REGISTER(ammo_crossbow);
+LINK_ENTITY_TO_CLASS(ammo_crossbow_hl1, CCrossbowAmmo);
+PRECACHE_REGISTER(ammo_crossbow_hl1);
 
 
 // ========================================================================
@@ -84,8 +84,8 @@ public:
 		return false;
 	}
 };
-LINK_ENTITY_TO_CLASS(ammo_egonclip, CEgonAmmo);
-PRECACHE_REGISTER(ammo_egonclip);
+LINK_ENTITY_TO_CLASS(ammo_egonclip_hl1, CEgonAmmo);
+PRECACHE_REGISTER(ammo_egonclip_hl1);
 
 
 // ========================================================================
@@ -122,8 +122,8 @@ public:
 		return false;
 	}
 };
-LINK_ENTITY_TO_CLASS(ammo_gaussclip, CGaussAmmo);
-PRECACHE_REGISTER(ammo_gaussclip);
+LINK_ENTITY_TO_CLASS(ammo_gaussclip_hl1, CGaussAmmo);
+PRECACHE_REGISTER(ammo_gaussclip_hl1);
 
 
 // ========================================================================
@@ -160,10 +160,10 @@ public:
 		return false;
 	}
 };
-LINK_ENTITY_TO_CLASS(ammo_glockclip, CGlockAmmo);
-PRECACHE_REGISTER(ammo_glockclip);
-LINK_ENTITY_TO_CLASS(ammo_9mmclip, CGlockAmmo);
-PRECACHE_REGISTER(ammo_9mmclip);
+LINK_ENTITY_TO_CLASS(ammo_glockclip_hl1, CGlockAmmo);
+PRECACHE_REGISTER(ammo_glockclip_hl1);
+LINK_ENTITY_TO_CLASS(ammo_9mmclip_hl1, CGlockAmmo);
+PRECACHE_REGISTER(ammo_9mmclip_hl1);
 
 
 // ========================================================================
@@ -200,10 +200,10 @@ public:
 		return false;
 	}
 };
-LINK_ENTITY_TO_CLASS(ammo_mp5clip, CMP5AmmoClip);
-PRECACHE_REGISTER(ammo_mp5clip);
-LINK_ENTITY_TO_CLASS(ammo_9mmar, CMP5AmmoClip);
-PRECACHE_REGISTER(ammo_9mmar);
+LINK_ENTITY_TO_CLASS(ammo_mp5clip_hl1, CMP5AmmoClip);
+PRECACHE_REGISTER(ammo_mp5clip_hl1);
+LINK_ENTITY_TO_CLASS(ammo_9mmar_hl1, CMP5AmmoClip);
+PRECACHE_REGISTER(ammo_9mmar_hl1);
 
 
 // ========================================================================
@@ -240,8 +240,8 @@ public:
 		return false;
 	}
 };
-LINK_ENTITY_TO_CLASS(ammo_9mmbox, CMP5Chainammo);
-PRECACHE_REGISTER(ammo_9mmbox);
+LINK_ENTITY_TO_CLASS(ammo_9mmbox_hl1, CMP5Chainammo);
+PRECACHE_REGISTER(ammo_9mmbox_hl1);
 
 
 // ========================================================================
@@ -278,10 +278,10 @@ public:
 		return false;
 	}
 };
-LINK_ENTITY_TO_CLASS(ammo_mp5grenades, CMP5AmmoGrenade);
-PRECACHE_REGISTER(ammo_mp5grenades);
-LINK_ENTITY_TO_CLASS(ammo_argrenades, CMP5AmmoGrenade);
-PRECACHE_REGISTER(ammo_argrenades);
+LINK_ENTITY_TO_CLASS(ammo_mp5grenades_hl1, CMP5AmmoGrenade);
+PRECACHE_REGISTER(ammo_mp5grenades_hl1);
+LINK_ENTITY_TO_CLASS(ammo_argrenades_hl1, CMP5AmmoGrenade);
+PRECACHE_REGISTER(ammo_argrenades_hl1);
 
 
 // ========================================================================
@@ -318,8 +318,8 @@ public:
 		return false;
 	}
 };
-LINK_ENTITY_TO_CLASS(ammo_357, CPythonAmmo);
-PRECACHE_REGISTER(ammo_357);
+LINK_ENTITY_TO_CLASS(ammo_357_hl1, CPythonAmmo);
+PRECACHE_REGISTER(ammo_357_hl1);
 
 
 // ========================================================================
@@ -368,8 +368,8 @@ public:
 		return false;
 	}
 };
-LINK_ENTITY_TO_CLASS(ammo_rpgclip, CRpgAmmo);
-PRECACHE_REGISTER(ammo_rpgclip);
+LINK_ENTITY_TO_CLASS(ammo_rpgclip_hl1, CRpgAmmo);
+PRECACHE_REGISTER(ammo_rpgclip_hl1);
 
 
 // ========================================================================
@@ -406,5 +406,5 @@ public:
 		return false;
 	}
 };
-LINK_ENTITY_TO_CLASS(ammo_buckshot, CShotgunAmmo);
-PRECACHE_REGISTER(ammo_buckshot);
+LINK_ENTITY_TO_CLASS(ammo_buckshot_hl1, CShotgunAmmo);
+PRECACHE_REGISTER(ammo_buckshot_hl1);

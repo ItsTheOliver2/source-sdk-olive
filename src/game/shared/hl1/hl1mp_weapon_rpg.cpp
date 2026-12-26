@@ -112,7 +112,7 @@ BEGIN_DATADESC( CRpgRocket )
 	DEFINE_THINKFUNC( SeekThink ),
 END_DATADESC()
 
-LINK_ENTITY_TO_CLASS( rpg_rocket, CRpgRocket );
+LINK_ENTITY_TO_CLASS( rpg_rocket_hl1, CRpgRocket );
 
 IMPLEMENT_SERVERCLASS_ST(CRpgRocket, DT_RpgRocket)
 END_SEND_TABLE()
@@ -241,7 +241,7 @@ void CRpgRocket::SeekThink( void )
 	flMax = 4096;
 	
 	// Examine all entities within a reasonable radius
-	while ( (pOther = gEntList.FindEntityByClassname( pOther, "laser_spot" ) ) != NULL)
+	while ( (pOther = gEntList.FindEntityByClassname( pOther, "laser_spot_hl1" ) ) != NULL)
 	{
 		CLaserDot *pDot = dynamic_cast<CLaserDot*>(pOther);
 
@@ -330,7 +330,7 @@ void CRpgRocket::Detonate( void )
 //-----------------------------------------------------------------------------
 CRpgRocket *CRpgRocket::Create( const Vector &vecOrigin, const QAngle &angAngles, CBasePlayer *pentOwner )
 {
-	CRpgRocket *pRocket = (CRpgRocket *)CreateEntityByName( "rpg_rocket" );
+	CRpgRocket *pRocket = (CRpgRocket *)CreateEntityByName( "rpg_rocket_hl1" );
 	UTIL_SetOrigin( pRocket, vecOrigin );
 	pRocket->SetAbsAngles( angAngles );
 	pRocket->Spawn();
@@ -367,7 +367,7 @@ CLaserDot *GetLaserDotList()
 
 #endif
 
-LINK_ENTITY_TO_CLASS( laser_spot, CLaserDot );
+LINK_ENTITY_TO_CLASS( laser_spot_hl1, CLaserDot );
 
 BEGIN_DATADESC( CLaserDot )
 	DEFINE_FIELD( m_vecSurfaceNormal,	FIELD_VECTOR ),
@@ -431,7 +431,7 @@ CLaserDot::~CLaserDot( void )
 CLaserDot *CLaserDot::Create( const Vector &origin, CBaseEntity *pOwner, bool bVisibleDot )
 {
 #ifndef CLIENT_DLL
-	CLaserDot *pLaserDot = (CLaserDot *) CBaseEntity::Create( "laser_spot", origin, QAngle(0,0,0) );
+	CLaserDot *pLaserDot = (CLaserDot *) CBaseEntity::Create( "laser_spot_hl1", origin, QAngle(0,0,0) );
 
 	if ( pLaserDot == NULL )
 		return NULL;
@@ -578,9 +578,9 @@ void CLaserDot::OnDataChanged( DataUpdateType_t updateType )
 // RPG Weapon
 //=============================================================================
 
-LINK_ENTITY_TO_CLASS( weapon_rpg, CWeaponRPG );
+LINK_ENTITY_TO_CLASS( weapon_hl1_rpg, CWeaponRPG );
 
-PRECACHE_WEAPON_REGISTER( weapon_rpg );
+PRECACHE_WEAPON_REGISTER( weapon_hl1_rpg );
 
 //IMPLEMENT_SERVERCLASS_ST( CWeaponRPG, DT_WeaponRPG )
 //END_SEND_TABLE()
@@ -740,8 +740,8 @@ int CWeaponRPG::GetDefaultClip1( void ) const
 void CWeaponRPG::Precache( void )
 {
 #ifndef CLIENT_DLL
-	UTIL_PrecacheOther( "laser_spot" );
-	UTIL_PrecacheOther( "rpg_rocket" );
+	UTIL_PrecacheOther( "laser_spot_hl1" );
+	UTIL_PrecacheOther( "rpg_rocket_hl1" );
 #endif
 
 //	PrecacheModel( RPG_LASER_SPRITE );

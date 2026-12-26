@@ -32,7 +32,7 @@
 int iHornetTrail;
 int iHornetPuff;
 
-LINK_ENTITY_TO_CLASS( hornet, CNPC_Hornet );
+LINK_ENTITY_TO_CLASS( hornet_hl1, CNPC_Hornet );
 
 extern ConVar sk_npc_dmg_hornet;
 extern ConVar sk_plr_dmg_hornet;
@@ -89,7 +89,7 @@ void CNPC_Hornet::Spawn( void )
 		m_flFlySpeed = HORNET_ORANGE_SPEED;
 	}
 
-	SetModel( "models/hl1/hornet.mdl" );
+	SetModel( "models/hl1/hornet_hl1.mdl" );
 	UTIL_SetSize( this, Vector( -4, -4, -4 ), Vector( 4, 4, 4 ) );
 
 	SetTouch( &CNPC_Hornet::DieTouch );
@@ -114,7 +114,7 @@ void CNPC_Hornet::Spawn( void )
 
 void CNPC_Hornet::Precache()
 {
-	PrecacheModel("models/hl1/hornet.mdl");
+	PrecacheModel("models/hl1/hornet_hl1.mdl");
 
 	iHornetPuff = PrecacheModel( "sprites/muz1.vmt" );
 	iHornetTrail = PrecacheModel("sprites/laserbeam.vmt");
@@ -150,7 +150,7 @@ Class_T CNPC_Hornet::Classify ( void )
 }
 
 //=========================================================
-// StartDart - starts a hornet out just flying straight.
+// StartDart - starts a hornet_hl1 out just flying straight.
 //=========================================================
 void CNPC_Hornet::StartDart ( void )
 {
@@ -189,7 +189,7 @@ void CNPC_Hornet::DieTouch ( CBaseEntity *pOther )
 
 
 //=========================================================
-// StartTrack - starts a hornet out tracking its target
+// StartTrack - starts a hornet_hl1 out tracking its target
 //=========================================================
 void CNPC_Hornet:: StartTrack ( void )
 {
@@ -266,7 +266,7 @@ void CNPC_Hornet::TrackTouch ( CBaseEntity *pOther )
 		vecVel.x *= -1;
 		vecVel.y *= -1;
 
-		SetAbsOrigin( GetAbsOrigin() + vecVel * 4 ); // bounce the hornet off a bit.
+		SetAbsOrigin( GetAbsOrigin() + vecVel * 4 ); // bounce the hornet_hl1 off a bit.
 		SetAbsVelocity( vecVel * m_flFlySpeed );
 
 		return;
@@ -374,7 +374,7 @@ void CNPC_Hornet::TrackTarget ( void )
 	
 	SetSolid( SOLID_BBOX );
 
-	// if hornet is close to the enemy, jet in a straight line for a half second.
+	// if hornet_hl1 is close to the enemy, jet in a straight line for a half second.
 	// (only in the single player game)
 	if ( GetEnemy() != NULL && !g_pGameRules->IsMultiplayer() )
 	{

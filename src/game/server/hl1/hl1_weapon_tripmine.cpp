@@ -54,9 +54,9 @@ private:
 	int		m_iPickedUpIndex;
 };
 
-LINK_ENTITY_TO_CLASS( weapon_tripmine, CWeaponTripMine );
+LINK_ENTITY_TO_CLASS( weapon_hl1_tripmine, CWeaponTripMine );
 
-PRECACHE_WEAPON_REGISTER( weapon_tripmine );
+PRECACHE_WEAPON_REGISTER( weapon_hl1_tripmine );
 
 IMPLEMENT_SERVERCLASS_ST( CWeaponTripMine, DT_WeaponTripMine )
 END_SEND_TABLE()
@@ -420,7 +420,7 @@ void CTripmineGrenade::PowerupThink( void  )
 
 		StopSound( "TripmineGrenade.Deploy" );
 		StopSound( "TripmineGrenade.Charge" );
-		CBaseEntity *pMine = Create( "weapon_tripmine", GetAbsOrigin() + m_vecDir * 24, GetAbsAngles() );
+		CBaseEntity *pMine = Create( "weapon_hl1_tripmine", GetAbsOrigin() + m_vecDir * 24, GetAbsAngles() );
 		pMine->AddSpawnFlags( SF_NORESPAWN );
 
 		SetThink( &CBaseEntity::SUB_Remove );
@@ -538,7 +538,7 @@ int CTripmineGrenade::OnTakeDamage_Alive( const CTakeDamageInfo &info )
 	if (gpGlobals->curtime < m_flPowerUp && info.GetDamage() < m_iHealth)
 	{
 		// disable
-		// Create( "weapon_tripmine", GetLocalOrigin() + m_vecDir * 24, GetAngles() );
+		// Create( "weapon_hl1_tripmine", GetLocalOrigin() + m_vecDir * 24, GetAngles() );
 		SetThink( &CBaseEntity::SUB_Remove );
 		SetNextThink( gpGlobals->curtime + 0.1f );
 		KillBeam();

@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose:		Crowbar - an old favorite
 //
@@ -77,8 +77,8 @@ END_NETWORK_TABLE()
 BEGIN_PREDICTION_DATA( CWeaponCrowbar )
 END_PREDICTION_DATA()
 
-LINK_ENTITY_TO_CLASS( weapon_crowbar, CWeaponCrowbar );
-PRECACHE_WEAPON_REGISTER( weapon_crowbar );
+LINK_ENTITY_TO_CLASS( weapon_hl1_crowbar, CWeaponCrowbar );
+PRECACHE_WEAPON_REGISTER( weapon_hl1_crowbar );
 
 #ifndef CLIENT_DLL
 BEGIN_DATADESC( CWeaponCrowbar )

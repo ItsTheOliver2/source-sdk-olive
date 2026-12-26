@@ -45,9 +45,9 @@ void ClientPutInServer( edict_t *pEdict, const char *playername )
 
 	// Allocate a CBasePlayer for pev, and call spawn
     if ( g_pGameRules->IsMultiplayer() )
-		pPlayer = CHL1_Player::CreatePlayer( "player_mp", pEdict );
+		pPlayer = CHL1_Player::CreatePlayer( "player_mp_hl1", pEdict );
 	else
-		pPlayer = CHL1_Player::CreatePlayer( "player", pEdict );
+		pPlayer = CHL1_Player::CreatePlayer( "player_hl1", pEdict );
 
 	pPlayer->SetPlayerName( playername );
 }

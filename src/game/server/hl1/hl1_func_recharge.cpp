@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -69,7 +69,7 @@ BEGIN_DATADESC( CRecharge )
 END_DATADESC()
 
 
-LINK_ENTITY_TO_CLASS(func_recharge, CRecharge);
+LINK_ENTITY_TO_CLASS(func_recharge_hl1, CRecharge);
 
 
 bool CRecharge::KeyValue( const char *szKeyName, const char *szValue )

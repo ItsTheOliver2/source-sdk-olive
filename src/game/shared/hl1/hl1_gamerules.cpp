@@ -174,14 +174,14 @@ int	CHalfLife1::Damage_GetShowOnHud( void )
 		SendPropInt( SENDINFO(m_nReferencePlayer), 10, SPROP_UNSIGNED )
 	END_SEND_TABLE()
 
-	LINK_ENTITY_TO_CLASS( bodyque, CCorpse );
+	LINK_ENTITY_TO_CLASS( bodyque_hl1, CCorpse );
 
 
 	CCorpse		*g_pBodyQueueHead;
 
 	void InitBodyQue(void)
 	{
-		CCorpse *pEntity = ( CCorpse * )CreateEntityByName( "bodyque" );
+		CCorpse *pEntity = ( CCorpse * )CreateEntityByName( "bodyque_hl1" );
 		pEntity->AddEFlags( EFL_KEEP_ON_RECREATE_ENTITIES );
 		g_pBodyQueueHead = pEntity;
 		CCorpse *p = g_pBodyQueueHead;
@@ -189,7 +189,7 @@ int	CHalfLife1::Damage_GetShowOnHud( void )
 		// Reserve 3 more slots for dead bodies
 		for ( int i = 0; i < 3; i++ )
 		{
-			CCorpse *next = ( CCorpse * )CreateEntityByName( "bodyque" );
+			CCorpse *next = ( CCorpse * )CreateEntityByName( "bodyque_hl1" );
 			next->AddEFlags( EFL_KEEP_ON_RECREATE_ENTITIES );
 			p->SetOwnerEntity( next );
 			p = next;
@@ -508,9 +508,9 @@ int	CHalfLife1::Damage_GetShowOnHud( void )
 
 	bool CHalfLife1::CanHavePlayerItem( CBasePlayer *pPlayer, CBaseCombatWeapon *pWeapon )
 	{
-		if ( FClassnameIs( pWeapon, "weapon_satchel" ) )
+		if ( FClassnameIs( pWeapon, "weapon_hl1_satchel" ) )
 		{
-			CWeaponSatchel *satchel = static_cast< CWeaponSatchel * >( pPlayer->Weapon_OwnsThisType( "weapon_satchel" ) );
+			CWeaponSatchel *satchel = static_cast< CWeaponSatchel * >( pPlayer->Weapon_OwnsThisType( "weapon_hl1_satchel" ) );
 			if ( satchel )
 			{
 				if ( satchel->HasChargeDeployed() )

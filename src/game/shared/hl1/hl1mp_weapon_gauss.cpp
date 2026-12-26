@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose:		Gauss
 //
@@ -106,9 +106,9 @@ BEGIN_PREDICTION_DATA( CWeaponGauss )
 #endif
 END_PREDICTION_DATA()
 
-LINK_ENTITY_TO_CLASS( weapon_gauss, CWeaponGauss );
+LINK_ENTITY_TO_CLASS( weapon_hl1_gauss, CWeaponGauss );
 
-PRECACHE_WEAPON_REGISTER( weapon_gauss );
+PRECACHE_WEAPON_REGISTER( weapon_hl1_gauss );
 
 //IMPLEMENT_SERVERCLASS_ST( CWeaponGauss, DT_WeaponGauss )
 //END_SEND_TABLE()

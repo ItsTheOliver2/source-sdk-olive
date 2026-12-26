@@ -27,7 +27,7 @@
 
 
 /*********************
-	TRIGGERS: trigger_auto, trigger_relay, multimanager: replaced in src by logic_auto and logic_relay
+	TRIGGERS: trigger_auto_hl1, trigger_relay_hl1, multimanager: replaced in src by logic_auto and logic_relay
 *********************/
 
 // This trigger will fire when the level spawns (or respawns if not fire once)
@@ -51,7 +51,7 @@ private:
 	COutputEvent	m_OnTrigger;
 	string_t		m_globalstate;
 };
-LINK_ENTITY_TO_CLASS( trigger_auto, CAutoTrigger );
+LINK_ENTITY_TO_CLASS( trigger_auto_hl1, CAutoTrigger );
 
 BEGIN_DATADESC( CAutoTrigger )
 	DEFINE_KEYFIELD( m_globalstate, FIELD_STRING, "globalstate" ),
@@ -117,7 +117,7 @@ private:
 
 	COutputEvent m_OnTrigger;
 };
-LINK_ENTITY_TO_CLASS( trigger_relay, CTriggerRelay );
+LINK_ENTITY_TO_CLASS( trigger_relay_hl1, CTriggerRelay );
 
 BEGIN_DATADESC( CTriggerRelay )
 	DEFINE_FIELD( triggerType, FIELD_INTEGER ),
@@ -247,9 +247,9 @@ public:
 
 	void InputManagerTrigger( inputdata_t &data );
 };
-LINK_ENTITY_TO_CLASS( multi_manager, CMultiManager );
+LINK_ENTITY_TO_CLASS( multi_manager_hl1, CMultiManager );
 
-// Global Savedata for multi_manager
+// Global Savedata for multi_manager_hl1
 BEGIN_DATADESC( CMultiManager )
 	DEFINE_KEYFIELD( m_flWait, FIELD_FLOAT, "wait" ),
 
@@ -411,7 +411,7 @@ void CMultiManager::ManagerReport ( void )
 
 #define SF_PENDULUM_SWING 2
 
-LINK_ENTITY_TO_CLASS( func_pendulum, CPendulum );
+LINK_ENTITY_TO_CLASS( func_pendulum_hl1, CPendulum );
 
 BEGIN_DATADESC( CPendulum )
 	DEFINE_FIELD( m_flAccel, FIELD_FLOAT ),
@@ -647,7 +647,7 @@ public:
 	int			m_fControl;
 };
 
-LINK_ENTITY_TO_CLASS( func_mortar_field, CFuncMortarField );
+LINK_ENTITY_TO_CLASS( func_mortar_field_hl1, CFuncMortarField );
 
 BEGIN_DATADESC( CFuncMortarField )
 	DEFINE_KEYFIELD( m_iszXController, FIELD_STRING, "m_iszXController" ),
@@ -917,7 +917,7 @@ BEGIN_DATADESC( CRenderFxManager )
 	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
 END_DATADESC()
 
-LINK_ENTITY_TO_CLASS( env_render, CRenderFxManager );
+LINK_ENTITY_TO_CLASS( env_render_hl1, CRenderFxManager );
 
 
 void CRenderFxManager::Spawn( void )
@@ -954,8 +954,8 @@ void CRenderFxManager::InputActivate( inputdata_t &inputdata )
 }
 
 
-// Link env_sound to soundscape system
-LINK_ENTITY_TO_CLASS( env_sound, CEnvSoundscape );
+// Link env_sound_hl1 to soundscape system
+LINK_ENTITY_TO_CLASS( env_sound_hl1, CEnvSoundscape );
 
 
 ///////////////////////
@@ -989,7 +989,7 @@ private:
 	CSprite		*m_pGlow;
 };
 
-LINK_ENTITY_TO_CLASS( xen_plantlight, CXenPLight );
+LINK_ENTITY_TO_CLASS( xen_plantlight_hl1, CXenPLight );
 
 BEGIN_DATADESC( CXenPLight )
 	DEFINE_FIELD( m_pGlow, FIELD_CLASSPTR ),
@@ -1101,7 +1101,7 @@ public:
 	void		Think( void );
 };
 
-LINK_ENTITY_TO_CLASS( xen_hair, CXenHair );
+LINK_ENTITY_TO_CLASS( xen_hair_hl1, CXenHair );
 
 #define SF_HAIR_SYNC		0x0001
 
@@ -1144,11 +1144,11 @@ public:
 	void		Touch( CBaseEntity *pOther );
 	static CXenTreeTrigger *TriggerCreate( CBaseEntity *pOwner, const Vector &position );
 };
-LINK_ENTITY_TO_CLASS( xen_ttrigger, CXenTreeTrigger );
+LINK_ENTITY_TO_CLASS( xen_ttrigger_hl1, CXenTreeTrigger );
 
 CXenTreeTrigger *CXenTreeTrigger::TriggerCreate( CBaseEntity *pOwner, const Vector &position )
 {
-	CXenTreeTrigger *pTrigger = CREATE_ENTITY( CXenTreeTrigger, "xen_ttrigger" ); 
+	CXenTreeTrigger *pTrigger = CREATE_ENTITY( CXenTreeTrigger, "xen_ttrigger_hl1" ); 
 	pTrigger->SetAbsOrigin( position );
 
 	pTrigger->SetSolid( SOLID_BBOX );
@@ -1189,7 +1189,7 @@ private:
 	CXenTreeTrigger	*m_pTrigger;
 };
 
-LINK_ENTITY_TO_CLASS( xen_tree, CXenTree );
+LINK_ENTITY_TO_CLASS( xen_tree_hl1, CXenTree );
 
 BEGIN_DATADESC( CXenTree )
 	DEFINE_FIELD( m_pTrigger, FIELD_CLASSPTR ),
@@ -1360,7 +1360,7 @@ public:
 
 CXenHull *CXenHull::CreateHull( CBaseEntity *source, const Vector &mins, const Vector &maxs, const Vector &offset )
 {
-	CXenHull *pHull = CREATE_ENTITY( CXenHull, "xen_hull" ); 
+	CXenHull *pHull = CREATE_ENTITY( CXenHull, "xen_hull_hl1" ); 
 
 	UTIL_SetOrigin( pHull, source->GetAbsOrigin() + offset );
 	pHull->SetSolid( SOLID_BBOX );
@@ -1373,10 +1373,10 @@ CXenHull *CXenHull::CreateHull( CBaseEntity *source, const Vector &mins, const V
 }
 
 
-LINK_ENTITY_TO_CLASS( xen_spore_small, CXenSporeSmall );
-LINK_ENTITY_TO_CLASS( xen_spore_medium, CXenSporeMed );
-LINK_ENTITY_TO_CLASS( xen_spore_large, CXenSporeLarge );
-LINK_ENTITY_TO_CLASS( xen_hull, CXenHull );
+LINK_ENTITY_TO_CLASS( xen_spore_small_hl1, CXenSporeSmall );
+LINK_ENTITY_TO_CLASS( xen_spore_medium_hl1, CXenSporeMed );
+LINK_ENTITY_TO_CLASS( xen_spore_large_hl1, CXenSporeLarge );
+LINK_ENTITY_TO_CLASS( xen_hull_hl1, CXenHull );
 
 void CXenSporeSmall::Spawn( void )
 {
@@ -1597,7 +1597,7 @@ void CHL1Gib::Spawn( const char *szGibModel )
 	m_cBloodDecals = 5;// how many blood decals this gib can place (1 per bounce until none remain). 
 }
 
-LINK_ENTITY_TO_CLASS( hl1gib, CHL1Gib );
+LINK_ENTITY_TO_CLASS( hl1gib_hl1, CHL1Gib );
 
 BEGIN_DATADESC( CHL1Gib )
 	// Function Pointers
@@ -1624,7 +1624,7 @@ public:
 	DECLARE_DATADESC();
 };
 
-LINK_ENTITY_TO_CLASS( trigger_endsection, CTriggerEndSection );
+LINK_ENTITY_TO_CLASS( trigger_endsection_hl1, CTriggerEndSection );
 
 BEGIN_DATADESC( CTriggerEndSection )
 	DEFINE_INPUTFUNC( FIELD_VOID, "EndSection", InputEndSection ),

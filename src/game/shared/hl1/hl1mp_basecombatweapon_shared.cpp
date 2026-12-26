@@ -17,7 +17,7 @@
 
 #include "hl1_player_shared.h"
 
-LINK_ENTITY_TO_CLASS( basehl1mpcombatweapon, CBaseHL1MPCombatWeapon );
+LINK_ENTITY_TO_CLASS( basehl1mpcombatweapon_hl1, CBaseHL1MPCombatWeapon );
 
 IMPLEMENT_NETWORKCLASS_ALIASED( BaseHL1MPCombatWeapon , DT_BaseHL1MPCombatWeapon )
 

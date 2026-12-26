@@ -31,7 +31,7 @@ BEGIN_DATADESC( CGrenadeSpit )
 
 END_DATADESC()
 
-LINK_ENTITY_TO_CLASS( grenade_spit, CGrenadeSpit );
+LINK_ENTITY_TO_CLASS( grenade_spit_hl1, CGrenadeSpit );
 
 void CGrenadeSpit::Spawn( void )
 {

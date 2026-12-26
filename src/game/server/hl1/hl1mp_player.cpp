@@ -143,6 +143,7 @@ void CHL1MP_Player::Spawn( void )
 		SetModel( "models/hl1/player/mp/gordon/gordon.mdl" );
 
 	BaseClass::Spawn();
+	SetClassname( "player_mp_hl1" );
 
     GiveDefaultItems();
 	SetPlayerModel();

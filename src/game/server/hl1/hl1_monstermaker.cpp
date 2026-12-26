@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: An entity that creates NPCs in the game. 
 //
@@ -38,7 +38,7 @@ BEGIN_DATADESC( CNPCMaker )
 END_DATADESC()
 
 
-LINK_ENTITY_TO_CLASS( monstermaker, CNPCMaker );
+LINK_ENTITY_TO_CLASS( monstermaker_hl1, CNPCMaker );
 
 
 //-----------------------------------------------------------------------------

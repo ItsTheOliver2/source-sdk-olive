@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -467,7 +467,7 @@ void CFuncTank::TraceAttack( CBaseEntity *pAttacker, float flDamage, const Vecto
 {
 	if (m_spawnflags & SF_TANK_DAMAGE_KICK)
 	{
-		// Deflect the func_tank
+		// Deflect the func_tank_hl1
 		// Only adjust yaw for now
 		if (pAttacker)
 		{
@@ -613,7 +613,7 @@ void CFuncTank::Activate( void )
 
 	if (( !m_hControlVolume ) && (m_spawnflags & SF_TANK_CANCONTROL))
 	{
-		Msg( "ERROR: Couldn't find control volume for player-controllable func_tank %s.\n", STRING(GetEntityName()) );
+		Msg( "ERROR: Couldn't find control volume for player-controllable func_tank_hl1 %s.\n", STRING(GetEntityName()) );
 		UTIL_Remove( this );
 	}
 }
@@ -746,7 +746,7 @@ void CFuncTank::Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE use
 		}
 		else if ( !m_pController && useType != USE_OFF )
 		{
-			// The player must be within the func_tank controls
+			// The player must be within the func_tank_hl1 controls
 			Assert( m_hControlVolume );
 			if ( !m_hControlVolume->IsTouching( pPlayer ) )
 				return;
@@ -1212,7 +1212,7 @@ public:
 
 	void Fire( int bulletCount, const Vector &barrelEnd, const Vector &forward, CBaseEntity *pAttacker );
 };
-LINK_ENTITY_TO_CLASS( func_tank, CFuncTankGun );
+LINK_ENTITY_TO_CLASS( func_tank_hl1, CFuncTankGun );
 
 void CFuncTankGun::Fire( int bulletCount, const Vector &barrelEnd, const Vector &forward, CBaseEntity *pAttacker )
 {
@@ -1260,7 +1260,7 @@ public:
 	float		m_flPulseLag;
 	string_t	m_sPulseFireSound;
 };
-LINK_ENTITY_TO_CLASS( func_tankpulselaser, CFuncTankPulseLaser );
+LINK_ENTITY_TO_CLASS( func_tankpulselaser_hl1, CFuncTankPulseLaser );
 
 BEGIN_DATADESC( CFuncTankPulseLaser )
 
@@ -1356,7 +1356,7 @@ private:
 	float	m_laserTime;
 	string_t m_iszLaserName;
 };
-LINK_ENTITY_TO_CLASS( func_tanklaser, CFuncTankLaser );
+LINK_ENTITY_TO_CLASS( func_tanklaser_hl1, CFuncTankLaser );
 
 BEGIN_DATADESC( CFuncTankLaser )
 
@@ -1456,11 +1456,11 @@ public:
 	void Precache( void );
 	void Fire( int bulletCount, const Vector &barrelEnd, const Vector &forward, CBaseEntity *pAttacker );
 };
-LINK_ENTITY_TO_CLASS( func_tankrocket, CFuncTankRocket );
+LINK_ENTITY_TO_CLASS( func_tankrocket_hl1, CFuncTankRocket );
 
 void CFuncTankRocket::Precache( void )
 {
-	UTIL_PrecacheOther( "rpg_rocket" );
+	UTIL_PrecacheOther( "rpg_rocket_hl1" );
 	CFuncTank::Precache();
 }
 
@@ -1472,7 +1472,7 @@ void CFuncTankRocket::Fire( int bulletCount, const Vector &barrelEnd, const Vect
 
 	for ( i = 0; i < bulletCount; i++ )
 	{
-		CBaseEntity *pRocket = CBaseEntity::Create( "rpg_rocket", barrelEnd, GetAbsAngles(), this );
+		CBaseEntity *pRocket = CBaseEntity::Create( "rpg_rocket_hl1", barrelEnd, GetAbsAngles(), this );
 		pRocket->SetAbsAngles( GetAbsAngles() );
 	}
 	CFuncTank::Fire( bulletCount, barrelEnd, forward, this );
@@ -1503,7 +1503,7 @@ public:
 	CBaseEntity *m_pAttacker;
 };
 
-LINK_ENTITY_TO_CLASS( func_tankmortar, CFuncTankMortar );
+LINK_ENTITY_TO_CLASS( func_tankmortar_hl1, CFuncTankMortar );
 
 BEGIN_DATADESC( CFuncTankMortar )
 
@@ -1648,7 +1648,7 @@ protected:
 	CHandle<CBaseTrigger>	m_hBarrelVolume;
 };
 
-LINK_ENTITY_TO_CLASS( func_tankphyscannister, CFuncTankPhysCannister );
+LINK_ENTITY_TO_CLASS( func_tankphyscannister_hl1, CFuncTankPhysCannister );
 
 BEGIN_DATADESC( CFuncTankPhysCannister )
 
@@ -1674,7 +1674,7 @@ void CFuncTankPhysCannister::Activate( void )
 
 	if ( !m_hBarrelVolume )
 	{
-		Msg("ERROR: Couldn't find barrel volume for func_tankphyscannister %s.\n", STRING(GetEntityName()) );
+		Msg("ERROR: Couldn't find barrel volume for func_tankphyscannister_hl1 %s.\n", STRING(GetEntityName()) );
 		UTIL_Remove( this );
 	}
 }

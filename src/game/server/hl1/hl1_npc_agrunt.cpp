@@ -228,7 +228,7 @@ void CNPC_AlienGrunt::Precache()
 
 	iAgruntMuzzleFlash = PrecacheModel( "sprites/muz4.vmt" );
 
-	UTIL_PrecacheOther( "hornet" );
+	UTIL_PrecacheOther( "hornet_hl1" );
 
 	PrecacheScriptSound( "Weapon_Hornetgun.Single" );
 	PrecacheScriptSound( "AlienGrunt.LeftFoot" );
@@ -324,7 +324,7 @@ void CNPC_AlienGrunt::HandleAnimEvent( animevent_t *pEvent )
 			te->Sprite( filter, 0.0,
 				&vecArmPos, iAgruntMuzzleFlash, random->RandomFloat( 0.4, 0.8 ), 128 );
 
-			CBaseEntity *pHornet = CBaseEntity::Create( "hornet", vecArmPos, QAngle( 0, 0, 0 ), this );
+			CBaseEntity *pHornet = CBaseEntity::Create( "hornet_hl1", vecArmPos, QAngle( 0, 0, 0 ), this );
 
 			Vector vForward;
 			AngleVectors( angDir, &vForward );

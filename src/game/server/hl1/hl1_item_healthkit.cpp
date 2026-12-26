@@ -30,8 +30,8 @@ public:
 	bool MyTouch( CBasePlayer *pPlayer );
 };
 
-LINK_ENTITY_TO_CLASS( item_healthkit, CHealthKit );
-PRECACHE_REGISTER(item_healthkit);
+LINK_ENTITY_TO_CLASS( item_healthkit_hl1, CHealthKit );
+PRECACHE_REGISTER(item_healthkit_hl1);
 
 
 //-----------------------------------------------------------------------------
@@ -145,8 +145,8 @@ public:
 	}
 };
 
-LINK_ENTITY_TO_CLASS( item_healthvial, CHealthVial );
-PRECACHE_REGISTER( item_healthvial );
+LINK_ENTITY_TO_CLASS( item_healthvial_hl1, CHealthVial );
+PRECACHE_REGISTER( item_healthvial_hl1 );
 
 //-----------------------------------------------------------------------------
 // Wall mounted health kit. Heals the player when used.
@@ -175,7 +175,7 @@ public:
 	DECLARE_DATADESC();
 };
 
-LINK_ENTITY_TO_CLASS(func_healthcharger, CWallHealth);
+LINK_ENTITY_TO_CLASS(func_healthcharger_hl1, CWallHealth);
 
 
 BEGIN_DATADESC( CWallHealth )
