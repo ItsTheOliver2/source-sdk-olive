@@ -223,7 +223,7 @@ def main():
         clean_objects()  # so later mod_hl2 builds don't reuse these objects
 
     if code:
-        sys.exit('BUILD FAILED. Tell Claude; the log is src/buildhl2_32.log')
+        sys.exit('BUILD FAILED. The log is at src/buildhl2_32.log')
     print(f'\nDone. Run:\nsteam -applaunch 243730 -game "{MOD}" -console -condebug')
 
 if __name__ == '__main__':
