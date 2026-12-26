@@ -38,9 +38,10 @@ This fork includes game code for:
 ### In development
 
 - **Portal (2007):** The Portal integration is on the portal-singleplayer feature branch. Portal's original game content is not bundled; an installed copy of Portal is required to test the integration.
+- **Half-Life: Source:** Initial game-code integration is underway on the [portal-singleplayer feature branch](https://github.com/ItsTheOliver2/source-sdk-olive/tree/portal-singleplayer). Build-system integration and compilation are still pending; this is not yet a working, verified game target.
 
 ### Planned games
-We plan to support **Portal 2**, **Day of Defeat: Source**, **Half-Life: Source**, **Alien Swarm**, and even more through your contributions!
+We plan to support **Portal 2**, **Day of Defeat: Source**, **Alien Swarm**, and even more through your contributions!
 (note: alien swarm and portal 2 will be in a separate repository)
 
 ## Build instructions
