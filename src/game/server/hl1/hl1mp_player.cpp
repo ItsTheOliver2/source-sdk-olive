@@ -580,7 +580,7 @@ public:
 	CNetworkVector( m_vecRagdollOrigin );
 };
 
-LINK_ENTITY_TO_CLASS( hl1mp_ragdoll, CHL1MPRagdoll );
+LINK_ENTITY_TO_CLASS( hl1mp_ragdoll_hl1, CHL1MPRagdoll );
 
 IMPLEMENT_SERVERCLASS_ST_NOBASE( CHL1MPRagdoll, DT_HL1MPRagdoll )
 	SendPropVector    ( SENDINFO( m_vecRagdollOrigin), -1,  SPROP_COORD ),
@@ -606,7 +606,7 @@ void CHL1MP_Player::CreateRagdollEntity( void )
     if ( !pRagdoll )
     {
         // Create a new one
-        pRagdoll = dynamic_cast< CHL1MPRagdoll* >( CreateEntityByName( "hl1mp_ragdoll" ) );
+        pRagdoll = dynamic_cast< CHL1MPRagdoll* >( CreateEntityByName( "hl1mp_ragdoll_hl1" ) );
     }
 
     if ( pRagdoll )

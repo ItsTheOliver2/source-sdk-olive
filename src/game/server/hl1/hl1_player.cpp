@@ -1307,7 +1307,7 @@ static void TraceCollideAgainstBBox( const CPhysCollide *pCollide, const Vector 
 
 //---------------------------------------------
 
-#include "player_pickup.h"
+#include "player_pickup_hl1.h"
 #include "props.h"
 #include "vphysics/friction.h"
 #include "physics_saverestore.h"
@@ -1936,7 +1936,7 @@ private:
 	CBasePlayer			*m_pPlayer;
 };
 
-LINK_ENTITY_TO_CLASS( player_pickup, CPlayerPickupController );
+LINK_ENTITY_TO_CLASS( player_pickup_hl1, CPlayerPickupController );
 
 //---------------------------------------------------------
 // Save/Restore
