@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -106,23 +106,23 @@ void ClientGamePrecache( void )
     // Multiplayer uses different models, and more of them.
     if ( g_pGameRules->IsMultiplayer() )
     {
-        CBaseEntity::PrecacheModel("models/player/mp/barney/barney.mdl");
-        CBaseEntity::PrecacheModel("models/player/mp/gina/gina.mdl");
-        CBaseEntity::PrecacheModel("models/player/mp/gman/gman.mdl");
-        CBaseEntity::PrecacheModel("models/player/mp/gordon/gordon.mdl");
-        CBaseEntity::PrecacheModel("models/player/mp/helmet/helmet.mdl");
-        CBaseEntity::PrecacheModel("models/player/mp/hgrunt/hgrunt.mdl");
-        CBaseEntity::PrecacheModel("models/player/mp/robo/robo.mdl");
-        CBaseEntity::PrecacheModel("models/player/mp/scientist/scientist.mdl");
-        CBaseEntity::PrecacheModel("models/player/mp/zombie/zombie.mdl");
-        CBaseEntity::PrecacheModel("models/player.mdl" );                
+        CBaseEntity::PrecacheModel("models/hl1/player/mp/barney/barney.mdl");
+        CBaseEntity::PrecacheModel("models/hl1/player/mp/gina/gina.mdl");
+        CBaseEntity::PrecacheModel("models/hl1/player/mp/gman/gman.mdl");
+        CBaseEntity::PrecacheModel("models/hl1/player/mp/gordon/gordon.mdl");
+        CBaseEntity::PrecacheModel("models/hl1/player/mp/helmet/helmet.mdl");
+        CBaseEntity::PrecacheModel("models/hl1/player/mp/hgrunt/hgrunt.mdl");
+        CBaseEntity::PrecacheModel("models/hl1/player/mp/robo/robo.mdl");
+        CBaseEntity::PrecacheModel("models/hl1/player/mp/scientist/scientist.mdl");
+        CBaseEntity::PrecacheModel("models/hl1/player/mp/zombie/zombie.mdl");
+        CBaseEntity::PrecacheModel("models/hl1/player.mdl" );                
     }
     else
     {
-        CBaseEntity::PrecacheModel("models/player.mdl" );
+        CBaseEntity::PrecacheModel("models/hl1/player.mdl" );
     }
 
-	CBaseEntity::PrecacheModel( "models/gibs/agibs.mdl" );
+	CBaseEntity::PrecacheModel( "models/hl1/gibs/agibs.mdl" );
 
 	CBaseEntity::PrecacheScriptSound( "Player.UseDeny" );
 }

@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose:		Crossbow
 //
@@ -33,7 +33,7 @@
 #include "te_effect_dispatch.h"
 #endif
 
-#define BOLT_MODEL			"models/crossbow_bolt.mdl"
+#define BOLT_MODEL			"models/hl1/crossbow_bolt.mdl"
 
 #define BOLT_AIR_VELOCITY	2000
 #define BOLT_WATER_VELOCITY	1000

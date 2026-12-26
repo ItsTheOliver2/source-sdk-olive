@@ -26,7 +26,7 @@
 //-----------------------------------------------------------------------------
 
 
-#define SNARK_NEST_MODEL	"models/w_sqknest.mdl"
+#define SNARK_NEST_MODEL	"models/hl1/w_sqknest.mdl"
 
 
 class CWeaponSnark : public CBaseHL1CombatWeapon

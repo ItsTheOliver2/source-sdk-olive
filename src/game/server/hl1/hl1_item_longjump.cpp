@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -21,14 +21,14 @@ public:
 	void Spawn( void )
 	{ 
 		Precache( );
-		SetModel( "models/w_longjump.mdl" );
+		SetModel( "models/hl1/w_longjump.mdl" );
 		BaseClass::Spawn( );
 
 		CollisionProp()->UseTriggerBounds( true, 16.0f );
 	}
 	void Precache( void )
 	{
-		PrecacheModel ("models/w_longjump.mdl");
+		PrecacheModel ("models/hl1/w_longjump.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{

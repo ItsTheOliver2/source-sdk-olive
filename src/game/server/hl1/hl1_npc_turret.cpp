@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -1196,7 +1196,7 @@ ConVar	sk_sentry_health ( "sk_sentry_health","40");
 void CNPC_Turret::Spawn()
 { 
 	Precache( );
-	SetModel( "models/turret.mdl" );
+	SetModel( "models/hl1/turret.mdl" );
 	m_iHealth 			= sk_turret_health.GetFloat();
 	m_HackedGunPos		= Vector( 0, 0, 12.75 );
 	m_flMaxSpin =		TURRET_MAXSPIN;
@@ -1225,7 +1225,7 @@ void CNPC_Turret::Spawn()
 void CNPC_Turret::Precache()
 {
 	CNPC_BaseTurret::Precache( );
-	PrecacheModel ("models/turret.mdl");	
+	PrecacheModel ("models/hl1/turret.mdl");	
 	PrecacheModel (TURRET_GLOW_SPRITE);
 
 	PrecacheModel( "sprites/xspark4.vmt" );
@@ -1315,7 +1315,7 @@ void CNPC_MiniTurret::Spawn()
 { 
 	Precache( );
 
-	SetModel( "models/miniturret.mdl" );
+	SetModel( "models/hl1/miniturret.mdl" );
 	m_iHealth 			= sk_miniturret_health.GetFloat();
 	m_HackedGunPos		= Vector( 0, 0, 12.75 );
 	m_flMaxSpin = 0;
@@ -1347,7 +1347,7 @@ void CNPC_MiniTurret::Precache()
 
 	PrecacheScriptSound( "Turret.Shoot" );
 
-	PrecacheModel ("models/miniturret.mdl");	
+	PrecacheModel ("models/hl1/miniturret.mdl");	
 }
 
 void CNPC_MiniTurret::Shoot(Vector &vecSrc, Vector &vecDirToEnemy)
@@ -1400,13 +1400,13 @@ void CNPC_Sentry::Precache()
 	PrecacheScriptSound( "Sentry.Shoot" );
 	PrecacheScriptSound( "Sentry.Die" );
 
-	PrecacheModel ("models/sentry.mdl");
+	PrecacheModel ("models/hl1/sentry.mdl");
 }
 
 void CNPC_Sentry::Spawn()
 { 
 	Precache( );
-	SetModel( "models/sentry.mdl" );
+	SetModel( "models/hl1/sentry.mdl" );
 	m_iHealth			= sk_sentry_health.GetFloat();
 	m_HackedGunPos		= Vector( 0, 0, 48 );
 

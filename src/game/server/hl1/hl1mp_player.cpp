@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose:		Multiplayer Player for HL1.
 //
@@ -88,7 +88,7 @@ void cc_CreatePredictionError_f()
 
 ConCommand cc_CreatePredictionError( "CreatePredictionError", cc_CreatePredictionError_f, "Create a prediction error", FCVAR_CHEAT );
 
-static const char * s_szModelPath = "models/player/mp/";
+static const char * s_szModelPath = "models/hl1/player/mp/";
 
 CHL1MP_Player::CHL1MP_Player()
 {
@@ -140,7 +140,7 @@ void CHL1MP_Player::Spawn( void )
 
 	// if no model, force one
 	if ( !GetModelPtr() )
-		SetModel( "models/player/mp/gordon/gordon.mdl" );
+		SetModel( "models/hl1/player/mp/gordon/gordon.mdl" );
 
 	BaseClass::Spawn();
 
@@ -543,8 +543,8 @@ void CHL1MP_Player::SetPlayerModel( void )
     int i = modelinfo->GetModelIndex( szModelName );
     if ( i == -1 )
     {
-		SetModel( "models/player/mp/gordon/gordon.mdl" );
-		engine->ClientCommand ( edict(), "cl_playermodel models/gordon.mdl\n" );
+		SetModel( "models/hl1/player/mp/gordon/gordon.mdl" );
+		engine->ClientCommand ( edict(), "cl_playermodel models/hl1/gordon.mdl\n" );
         return;
     }
 

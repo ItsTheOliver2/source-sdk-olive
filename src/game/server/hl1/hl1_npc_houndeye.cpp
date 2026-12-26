@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose:		Cute hound like Alien.
 //
@@ -108,7 +108,7 @@ void CNPC_Houndeye::Spawn()
 	
 	SetRenderColor( 255, 255, 255, 255 );
 
-	SetModel( "models/houndeye.mdl" );
+	SetModel( "models/hl1/houndeye.mdl" );
 	
 	SetHullType(HULL_TINY);
 	SetHullSizeNormal();
@@ -137,7 +137,7 @@ void CNPC_Houndeye::Spawn()
 //=========================================================
 void CNPC_Houndeye::Precache()
 {
-	PrecacheModel("models/houndeye.mdl");
+	PrecacheModel("models/hl1/houndeye.mdl");
 
 	m_iSpriteTexture = PrecacheModel( "sprites/shockwave.vmt" );
 

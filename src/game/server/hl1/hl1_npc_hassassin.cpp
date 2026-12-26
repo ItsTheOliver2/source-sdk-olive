@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -153,7 +153,7 @@ void CNPC_HAssassin::Spawn()
 {
 	Precache( );
 
-	SetModel( "models/hassassin.mdl");
+	SetModel( "models/hl1/hassassin.mdl");
 	
 	SetHullType(HULL_HUMAN);
 	SetHullSizeNormal();
@@ -189,7 +189,7 @@ void CNPC_HAssassin::Precache()
 {
 	m_iAmmoType = GetAmmoDef()->Index("9mmRound");
 
-	PrecacheModel("models/hassassin.mdl");
+	PrecacheModel("models/hl1/hassassin.mdl");
 
 	UTIL_PrecacheOther( "npc_handgrenade" );
 

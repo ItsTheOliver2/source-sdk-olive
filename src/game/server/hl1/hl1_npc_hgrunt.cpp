@@ -227,7 +227,7 @@ void CNPC_HGrunt::Spawn()
 {
 	Precache( );
 
-	SetModel( "models/hgrunt.mdl" );
+	SetModel( "models/hl1/hgrunt.mdl" );
 
 	SetHullType(HULL_HUMAN);
 	SetHullSizeNormal();
@@ -324,7 +324,7 @@ void CNPC_HGrunt::Precache()
 {
 	m_iAmmoType = GetAmmoDef()->Index("9mmRound");
 
-	PrecacheModel("models/hgrunt.mdl");
+	PrecacheModel("models/hl1/hgrunt.mdl");
 
 	// get voice pitch
 	if ( random->RandomInt(0,1))
@@ -2596,8 +2596,8 @@ LINK_ENTITY_TO_CLASS( monster_hgrunt_dead, CNPC_DeadHGrunt );
 //=========================================================
 void CNPC_DeadHGrunt::Spawn( void )
 {
-	PrecacheModel("models/hgrunt.mdl");
-	SetModel( "models/hgrunt.mdl" );
+	PrecacheModel("models/hl1/hgrunt.mdl");
+	SetModel( "models/hl1/hgrunt.mdl" );
 
 	ClearEffects();
 	SetSequence( 0 );

@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -89,7 +89,7 @@ void CNPC_Hornet::Spawn( void )
 		m_flFlySpeed = HORNET_ORANGE_SPEED;
 	}
 
-	SetModel( "models/hornet.mdl" );
+	SetModel( "models/hl1/hornet.mdl" );
 	UTIL_SetSize( this, Vector( -4, -4, -4 ), Vector( 4, 4, 4 ) );
 
 	SetTouch( &CNPC_Hornet::DieTouch );
@@ -114,7 +114,7 @@ void CNPC_Hornet::Spawn( void )
 
 void CNPC_Hornet::Precache()
 {
-	PrecacheModel("models/hornet.mdl");
+	PrecacheModel("models/hl1/hornet.mdl");
 
 	iHornetPuff = PrecacheModel( "sprites/muz1.vmt" );
 	iHornetTrail = PrecacheModel("sprites/laserbeam.vmt");

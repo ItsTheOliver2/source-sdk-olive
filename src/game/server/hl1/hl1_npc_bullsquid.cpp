@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose:		Cute hound like Alien.
 //
@@ -250,7 +250,7 @@ void CNPC_Bullsquid::Spawn()
 {
 	Precache( );
 
-	SetModel( "models/bullsquid.mdl");
+	SetModel( "models/hl1/bullsquid.mdl");
 	SetHullType(HULL_WIDE_SHORT);
 	SetHullSizeNormal();
 
@@ -283,7 +283,7 @@ void CNPC_Bullsquid::Precache()
 {
 	BaseClass::Precache();
 	
-	PrecacheModel("models/bullsquid.mdl");
+	PrecacheModel("models/hl1/bullsquid.mdl");
 	
 	PrecacheModel("sprites/bigspit.vmt");// spit projectile.
 

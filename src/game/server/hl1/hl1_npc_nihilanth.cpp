@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -289,7 +289,7 @@ void CNPC_Nihilanth::Spawn( void )
 	SetMoveType( MOVETYPE_FLY );
 	SetSolid( SOLID_BBOX );
 
-	SetModel( "models/nihilanth.mdl" );
+	SetModel( "models/hl1/nihilanth.mdl" );
 	//UTIL_SetSize( this, Vector( -300, -300, 0), Vector(300, 300, 512));
 	//UTIL_SetSize(this, Vector( -32, -32, 0), Vector(32, 32, 64 ));
 
@@ -335,7 +335,7 @@ void CNPC_Nihilanth::Spawn( void )
 
 void CNPC_Nihilanth::Precache( void )
 {
-	PrecacheModel("models/nihilanth.mdl");
+	PrecacheModel("models/hl1/nihilanth.mdl");
 	PrecacheModel("sprites/lgtning.vmt");
 	UTIL_PrecacheOther( "nihilanth_energy_ball" );
 	UTIL_PrecacheOther( "monster_alien_controller" );

@@ -63,7 +63,7 @@ int				gGargGibModel;
 #define GARG_BEAM_SPRITE2			"sprites/xbeam3.vmt"
 #define GARG_STOMP_SPRITE_NAME		"sprites/gargeye1.vmt"
 #define GARG_FLAME_LENGTH			330
-#define GARG_GIB_MODEL				"models/metalplategibs.mdl"
+#define GARG_GIB_MODEL				"models/hl1/metalplategibs.mdl"
 
 #define STOMP_SPRITE_COUNT			10
 
@@ -272,7 +272,7 @@ void CNPC_Gargantua::Spawn()
 {
 	Precache( );
 
-	SetModel( "models/garg.mdl" );
+	SetModel( "models/hl1/garg.mdl" );
 
 	SetNavType(NAV_GROUND);
 	SetSolid( SOLID_BBOX );
@@ -316,7 +316,7 @@ void CNPC_Gargantua::Spawn()
 //=========================================================
 void CNPC_Gargantua::Precache()
 {
-	PrecacheModel("models/garg.mdl");
+	PrecacheModel("models/hl1/garg.mdl");
 	PrecacheModel( GARG_EYE_SPRITE_NAME );
 	PrecacheModel( GARG_BEAM_SPRITE_NAME );
 	PrecacheModel( GARG_BEAM_SPRITE2 );

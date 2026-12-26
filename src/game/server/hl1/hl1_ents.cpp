@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -861,8 +861,8 @@ LINK_ENTITY_TO_CLASS( monster_hevsuit_dead, CNPC_DeadHEV );
 //=========================================================
 void CNPC_DeadHEV::Spawn( void )
 {
-	PrecacheModel("models/player.mdl");
-	SetModel( "models/player.mdl" );
+	PrecacheModel("models/hl1/player.mdl");
+	SetModel( "models/hl1/player.mdl" );
 
 	ClearEffects();
 	SetSequence( 0 );
@@ -1000,7 +1000,7 @@ void CXenPLight::Spawn( void )
 {
 	Precache();
 
-	SetModel( "models/light.mdl" );
+	SetModel( "models/hl1/light.mdl" );
 
 	SetMoveType( MOVETYPE_NONE );
 	SetSolid( SOLID_BBOX );
@@ -1019,7 +1019,7 @@ void CXenPLight::Spawn( void )
 
 void CXenPLight::Precache( void )
 {
-	PrecacheModel( "models/light.mdl" );
+	PrecacheModel( "models/hl1/light.mdl" );
 	PrecacheModel( XEN_PLANT_GLOW_SPRITE );
 }
 
@@ -1108,7 +1108,7 @@ LINK_ENTITY_TO_CLASS( xen_hair, CXenHair );
 void CXenHair::Spawn( void )
 {
 	Precache();
-	SetModel( "models/hair.mdl" );
+	SetModel( "models/hl1/hair.mdl" );
 	UTIL_SetSize( this, Vector(-4,-4,0), Vector(4,4,32));
 	SetSequence( 0 );
 	
@@ -1134,7 +1134,7 @@ void CXenHair::Think( void )
 
 void CXenHair::Precache( void )
 {
-	PrecacheModel( "models/hair.mdl" );
+	PrecacheModel( "models/hl1/hair.mdl" );
 }
 
 class CXenTreeTrigger : public CBaseEntity
@@ -1199,7 +1199,7 @@ void CXenTree::Spawn( void )
 {
 	Precache();
 
-	SetModel( "models/tree.mdl" );
+	SetModel( "models/hl1/tree.mdl" );
 	SetMoveType( MOVETYPE_NONE );
 	SetSolid ( SOLID_BBOX );
 
@@ -1223,7 +1223,7 @@ void CXenTree::Spawn( void )
 
 void CXenTree::Precache( void )
 {
-	PrecacheModel( "models/tree.mdl" );
+	PrecacheModel( "models/hl1/tree.mdl" );
 	PrecacheModel( XEN_PLANT_GLOW_SPRITE );
 
 	PrecacheScriptSound( "XenTree.AttackMiss" );
@@ -1438,9 +1438,9 @@ void CXenSpore::Spawn( void )
 
 const char *CXenSpore::pModelNames[] = 
 {
-	"models/fungus(small).mdl",
-	"models/fungus.mdl",
-	"models/fungus(large).mdl",
+	"models/hl1/fungus(small).mdl",
+	"models/hl1/fungus.mdl",
+	"models/hl1/fungus(large).mdl",
 };
 
 

@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -138,7 +138,7 @@ bool CNPC_Leech::ShouldGib(	const CTakeDamageInfo &info )
 void CNPC_Leech::Spawn( void )
 {
 	Precache();
-	SetModel( "models/leech.mdl" );
+	SetModel( "models/hl1/leech.mdl" );
 
 	SetHullType(HULL_TINY_CENTERED); 
 	SetHullSizeNormal();
@@ -292,7 +292,7 @@ void CNPC_Leech::HandleAnimEvent( animevent_t *pEvent )
 
 void CNPC_Leech::Precache( void )
 {
-	PrecacheModel("models/leech.mdl");
+	PrecacheModel("models/hl1/leech.mdl");
 
 	PrecacheScriptSound( "Leech.Attack" );
 	PrecacheScriptSound( "Leech.Alert" );

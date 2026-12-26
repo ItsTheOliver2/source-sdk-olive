@@ -393,7 +393,7 @@ void CNPC_BigMomma::Spawn()
 {
 	Precache( );
 
-	SetModel( "models/big_mom.mdl" );
+	SetModel( "models/hl1/big_mom.mdl" );
 	UTIL_SetSize( this, Vector( -32, -32, 0 ), Vector( 32, 32, 64 ) );
 
 	Vector vecSurroundingMins( -95, -95, 0 );
@@ -436,7 +436,7 @@ void CNPC_BigMomma::Spawn()
 //=========================================================
 void CNPC_BigMomma::Precache()
 {
-	PrecacheModel("models/big_mom.mdl");
+	PrecacheModel("models/hl1/big_mom.mdl");
 
 	UTIL_PrecacheOther( BIG_CHILDCLASS );
 

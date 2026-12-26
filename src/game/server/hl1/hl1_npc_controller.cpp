@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: Bullseyes act as targets for other NPC's to attack and to trigger
 //			events 
@@ -234,7 +234,7 @@ void CNPC_Controller::Spawn()
 {
 	Precache( );
 
-	SetModel( "models/controller.mdl" );
+	SetModel( "models/hl1/controller.mdl" );
 	UTIL_SetSize( this, Vector( -32, -32, 0 ), Vector( 32, 32, 64 ));
 
 	SetSolid( SOLID_BBOX );
@@ -270,7 +270,7 @@ void CNPC_Controller::Spawn()
 //=========================================================
 void CNPC_Controller::Precache()
 {
-	PrecacheModel("models/controller.mdl");
+	PrecacheModel("models/hl1/controller.mdl");
 
 	PrecacheModel( "sprites/xspark4.vmt");
 

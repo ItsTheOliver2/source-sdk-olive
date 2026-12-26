@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -19,8 +19,8 @@
 #define	HUMAN_GIB_COUNT			6
 #define ALIEN_GIB_COUNT			4
 
-const char *pHumanGibsModel = "models/gibs/hgibs.mdl";
-const char *pAlienGibsModel = "models/gibs/agibs.mdl";
+const char *pHumanGibsModel = "models/hl1/gibs/hgibs.mdl";
+const char *pAlienGibsModel = "models/hl1/gibs/agibs.mdl";
 
 void GetBloodColorHL1( int bloodtype, unsigned char &r, unsigned char &g, unsigned char &b )
 {

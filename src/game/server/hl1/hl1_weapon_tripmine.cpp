@@ -29,7 +29,7 @@ extern ConVar sk_plr_dmg_tripmine;
 //-----------------------------------------------------------------------------
 
 
-#define TRIPMINE_MODEL "models/w_tripmine.mdl"
+#define TRIPMINE_MODEL "models/hl1/w_tripmine.mdl"
 
 
 class CWeaponTripMine : public CBaseHL1CombatWeapon

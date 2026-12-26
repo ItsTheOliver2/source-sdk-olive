@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose:		Ichthyosaur - buh bum...  buh bum...
 //
@@ -168,7 +168,7 @@ AI_END_CUSTOM_NPC()
 //=========================================================
 void CNPC_Ichthyosaur::Precache()
 {
-	PrecacheModel("models/icky.mdl");
+	PrecacheModel("models/hl1/icky.mdl");
 
 	PrecacheModel("sprites/lgtning.vmt");
 
@@ -189,7 +189,7 @@ void CNPC_Ichthyosaur::Spawn( void )
 {
 	Precache( );
 
-	SetModel( "models/icky.mdl");
+	SetModel( "models/hl1/icky.mdl");
 	UTIL_SetSize( this, Vector( -32, -32, -32 ), Vector( 32, 32, 32 ) );
 	
 	SetHullType(HULL_LARGE_CENTERED);

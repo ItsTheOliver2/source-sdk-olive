@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -10,7 +10,7 @@
 #include "ammodef.h"
 
 
-#define WEAPONBOX_MODEL "models/w_weaponbox.mdl"
+#define WEAPONBOX_MODEL "models/hl1/w_weaponbox.mdl"
 
 
 class CWeaponBox : public CHL1Item

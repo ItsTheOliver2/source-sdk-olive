@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose:		Hand grenade
 //
@@ -30,7 +30,7 @@
 #endif
 
 
-#define HANDGRENADE_MODEL "models/w_grenade.mdl"
+#define HANDGRENADE_MODEL "models/hl1/w_grenade.mdl"
 
 
 #ifndef CLIENT_DLL

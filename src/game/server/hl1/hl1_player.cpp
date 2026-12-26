@@ -539,7 +539,7 @@ void CHL1_Player::Spawn(void)
 {
 	// In multiplayer ,this is handled in the super class
 	if ( !g_pGameRules->IsMultiplayer () )
-		SetModel( "models/player.mdl" );
+		SetModel( "models/hl1/player.mdl" );
 
 	BaseClass::Spawn();
 

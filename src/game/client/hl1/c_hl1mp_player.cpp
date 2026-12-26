@@ -173,7 +173,7 @@ void C_HL1MP_Player::Spawn( void )
 {
     BaseClass::Spawn();
 
-//    SetModel( "models/player/mp/barney/barney.mdl" );
+//    SetModel( "models/hl1/player/mp/barney/barney.mdl" );
 
     m_iSpawnInterpCounterCache = 0;
 

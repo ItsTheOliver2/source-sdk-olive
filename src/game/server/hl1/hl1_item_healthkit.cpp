@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -40,7 +40,7 @@ PRECACHE_REGISTER(item_healthkit);
 void CHealthKit::Spawn( void )
 {
 	Precache();
-	SetModel( "models/w_medkit.mdl" );
+	SetModel( "models/hl1/w_medkit.mdl" );
 
 	BaseClass::Spawn();
 }
@@ -51,7 +51,7 @@ void CHealthKit::Spawn( void )
 //-----------------------------------------------------------------------------
 void CHealthKit::Precache( void )
 {
-	PrecacheModel("models/w_medkit.mdl");
+	PrecacheModel("models/hl1/w_medkit.mdl");
 
 	PrecacheScriptSound( "HealthKit.Touch" );
 }
@@ -103,14 +103,14 @@ public:
 	void Spawn( void )
 	{
 		Precache();
-		SetModel( "models/healthvial.mdl" );
+		SetModel( "models/hl1/healthvial.mdl" );
 
 		BaseClass::Spawn();
 	}
 
 	void Precache( void )
 	{
-		PrecacheModel("models/healthvial.mdl");
+		PrecacheModel("models/hl1/healthvial.mdl");
 
 		PrecacheScriptSound( "HealthVial.Touch" );
 	}

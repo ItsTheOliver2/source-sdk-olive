@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: Handling for the suit batteries.
 //
@@ -14,7 +14,7 @@
 #include "hl1_items.h"
 
 
-#define BATTERY_MODEL "models/w_battery.mdl"
+#define BATTERY_MODEL "models/hl1/w_battery.mdl"
 
 ConVar	sk_battery( "sk_battery","0" );			
 

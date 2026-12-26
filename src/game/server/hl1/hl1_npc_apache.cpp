@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -140,7 +140,7 @@ END_DATADESC()
 void CNPC_Apache::Spawn( void )
 {
 	Precache( );
-	SetModel( "models/apache.mdl" );
+	SetModel( "models/hl1/apache.mdl" );
 
 	UTIL_SetSize( this, Vector( -32, -32, -32 ), Vector( 32, 32, 32 ) );
 
@@ -175,9 +175,9 @@ int CNPC_Apache::ObjectCaps( void )
 void CNPC_Apache::Precache( void )
 {
 	// Get to tha chopper!
-	PrecacheModel( "models/apache.mdl" );
+	PrecacheModel( "models/hl1/apache.mdl" );
 	PrecacheScriptSound( "Apache.Rotor" );
-	m_nDebrisModel = PrecacheModel(   "models/metalplategibs_green.mdl" );
+	m_nDebrisModel = PrecacheModel(   "models/hl1/metalplategibs_green.mdl" );
 
 	// Gun
 	PrecacheScriptSound( "Apache.FireGun" );
@@ -186,7 +186,7 @@ void CNPC_Apache::Precache( void )
 	// Rockets
 	UTIL_PrecacheOther( "grenade_homer" );
 	PrecacheScriptSound( "Apache.RPG" );
-	PrecacheModel( "models/weapons/w_missile.mdl" );
+	PrecacheModel( "models/hl1/weapons/w_missile.mdl" );
 
 	BaseClass::Precache();
 }
@@ -586,7 +586,7 @@ void CNPC_Apache::LaunchRocket( Vector &viewDir, int damage, int radius, Vector 
 {
 
 	CGrenadeHomer *pGrenade = CGrenadeHomer::CreateGrenadeHomer( 
-		MAKE_STRING("models/weapons/w_missile.mdl"), 
+		MAKE_STRING("models/hl1/weapons/w_missile.mdl"), 
 		MAKE_STRING( "Apache.RPG" ), 
 		vecLaunchPoint, vec3_angle, edict() );
 	pGrenade->Spawn( );

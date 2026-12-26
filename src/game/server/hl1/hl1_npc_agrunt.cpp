@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: Bullseyes act as targets for other NPC's to attack and to trigger
 //			events 
@@ -180,7 +180,7 @@ void CNPC_AlienGrunt::Spawn()
 {
 	Precache();
 
-	SetModel( "models/agrunt.mdl");
+	SetModel( "models/hl1/agrunt.mdl");
 	UTIL_SetSize( this, Vector( -32, -32, 0 ), Vector( 32, 32, 64 ) );
 
 	SetSolid( SOLID_BBOX );
@@ -224,7 +224,7 @@ void CNPC_AlienGrunt::Spawn()
 //=========================================================
 void CNPC_AlienGrunt::Precache()
 {
-	PrecacheModel("models/agrunt.mdl");
+	PrecacheModel("models/hl1/agrunt.mdl");
 
 	iAgruntMuzzleFlash = PrecacheModel( "sprites/muz4.vmt" );
 

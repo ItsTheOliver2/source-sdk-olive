@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -57,7 +57,7 @@ void CNPC_Bloater::Spawn()
 {
 	Precache( );
 
-	SetModel( "models/floater.mdl");
+	SetModel( "models/hl1/floater.mdl");
 //	UTIL_SetSize( this, VEC_HUMAN_HULL_MIN, VEC_HUMAN_HULL_MAX );
 
 	SetSolid( SOLID_BBOX );
@@ -80,5 +80,5 @@ void CNPC_Bloater::Spawn()
 //=========================================================
 void CNPC_Bloater::Precache()
 {
-	PrecacheModel("models/floater.mdl");
+	PrecacheModel("models/hl1/floater.mdl");
 }	

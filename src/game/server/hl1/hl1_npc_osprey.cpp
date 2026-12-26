@@ -178,7 +178,7 @@ void CNPC_Osprey::Spawn( void )
 {
 	Precache( );
 	// motor
-	SetModel( "models/osprey.mdl" );
+	SetModel( "models/hl1/osprey.mdl" );
 
 	BaseClass::Spawn();
 	
@@ -228,17 +228,17 @@ void CNPC_Osprey::Precache( void )
 {
 	UTIL_PrecacheOther( "monster_human_grunt" );
 
-	PrecacheModel("models/osprey.mdl");
-	PrecacheModel("models/HVR.mdl");
+	PrecacheModel("models/hl1/osprey.mdl");
+	PrecacheModel("models/hl1/HVR.mdl");
 
 	m_iSpriteTexture = PrecacheModel( "sprites/rope.vmt" );
 
 	m_iExplode	= PrecacheModel( "sprites/fexplo.vmt" );
-	m_iTailGibs = PrecacheModel( "models/osprey_tailgibs.mdl" );
-	m_iBodyGibs = PrecacheModel( "models/osprey_bodygibs.mdl" );
-	m_iEngineGibs = PrecacheModel( "models/osprey_enginegibs.mdl" );
+	m_iTailGibs = PrecacheModel( "models/hl1/osprey_tailgibs.mdl" );
+	m_iBodyGibs = PrecacheModel( "models/hl1/osprey_bodygibs.mdl" );
+	m_iEngineGibs = PrecacheModel( "models/hl1/osprey_enginegibs.mdl" );
 
-	m_nDebrisModel = PrecacheModel( "models/mechgibs.mdl" );
+	m_nDebrisModel = PrecacheModel( "models/hl1/mechgibs.mdl" );
 
 	PrecacheScriptSound( "Apache.RotorSpinup" );
 

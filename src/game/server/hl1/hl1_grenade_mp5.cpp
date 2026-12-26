@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -42,7 +42,7 @@ void CGrenadeMP5::Spawn( void )
 	SetMoveType( MOVETYPE_FLY );
 	AddFlag( FL_GRENADE );
 
-	SetModel( "models/grenade.mdl" );
+	SetModel( "models/hl1/grenade.mdl" );
 	//UTIL_SetSize(this, Vector(-3, -3, -3), Vector(3, 3, 3));
 	UTIL_SetSize(this, Vector(0, 0, 0), Vector(0, 0, 0));
 
@@ -154,7 +154,7 @@ void CGrenadeMP5::Precache( void )
 {
 	BaseClass::Precache();
 
-	PrecacheModel( "models/grenade.mdl" ); 
+	PrecacheModel( "models/hl1/grenade.mdl" ); 
 
 	PrecacheScriptSound( "GrenadeMP5.Detonate" );
 }

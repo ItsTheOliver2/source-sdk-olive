@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose:		Satchel charge
 //
@@ -33,10 +33,10 @@
 //-----------------------------------------------------------------------------
 
 
-#define SATCHEL_VIEW_MODEL			"models/v_satchel.mdl"
-#define SATCHEL_WORLD_MODEL			"models/w_satchel.mdl"
-#define SATCHELRADIO_VIEW_MODEL		"models/v_satchel_radio.mdl"
-#define SATCHELRADIO_WORLD_MODEL	"models/w_satchel.mdl"	// this needs fixing if we do multiplayer
+#define SATCHEL_VIEW_MODEL			"models/hl1/v_satchel.mdl"
+#define SATCHEL_WORLD_MODEL			"models/hl1/w_satchel.mdl"
+#define SATCHELRADIO_VIEW_MODEL		"models/hl1/v_satchel_radio.mdl"
+#define SATCHELRADIO_WORLD_MODEL	"models/hl1/w_satchel.mdl"	// this needs fixing if we do multiplayer
 
 IMPLEMENT_NETWORKCLASS_ALIASED( WeaponSatchel, DT_WeaponSatchel );
 
@@ -427,7 +427,7 @@ void CWeaponSatchel::OnRestore( void )
 // CSatchelCharge
 //-----------------------------------------------------------------------------
 
-#define SATCHEL_CHARGE_MODEL "models/w_satchel.mdl"
+#define SATCHEL_CHARGE_MODEL "models/hl1/w_satchel.mdl"
 
 
 extern ConVar sk_plr_dmg_satchel;

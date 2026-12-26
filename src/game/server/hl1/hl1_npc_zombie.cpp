@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: A slow-moving, once-human headcrab victim with only melee attacks.
 //
@@ -38,7 +38,7 @@ void CNPC_Zombie::Spawn()
 {
 	Precache( );
 
-	SetModel( "models/zombie.mdl" );
+	SetModel( "models/hl1/zombie.mdl" );
 	
 	SetRenderColor( 255, 255, 255, 255 );
 	
@@ -64,7 +64,7 @@ void CNPC_Zombie::Spawn()
 //=========================================================
 void CNPC_Zombie::Precache()
 {
-	PrecacheModel( "models/zombie.mdl" );
+	PrecacheModel( "models/hl1/zombie.mdl" );
 
 	PrecacheScriptSound( "Zombie.AttackHit" );
 	PrecacheScriptSound( "Zombie.AttackMiss" );

@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: Implements the headcrab, a tiny, jumpy alien parasite.
 //
@@ -76,7 +76,7 @@ void CNPC_Headcrab::Spawn( void )
 
 	SetRenderColor( 255, 255, 255, 255 );
 
-	SetModel( "models/headcrab.mdl" );
+	SetModel( "models/hl1/headcrab.mdl" );
 	m_iHealth = sk_headcrab_health.GetFloat();
 
 	SetHullType(HULL_TINY);
@@ -105,9 +105,9 @@ void CNPC_Headcrab::Spawn( void )
 //-----------------------------------------------------------------------------
 void CNPC_Headcrab::Precache( void )
 {
-	PrecacheModel( "models/headcrab.mdl" );
-//	PrecacheModel( "models/hc_squashed01.mdl" );
-//	PrecacheModel( "models/gibs/hc_gibs.mdl" );
+	PrecacheModel( "models/hl1/headcrab.mdl" );
+//	PrecacheModel( "models/hl1/hc_squashed01.mdl" );
+//	PrecacheModel( "models/hl1/gibs/hc_gibs.mdl" );
 
 	PrecacheScriptSound( "Headcrab.Bite" );
 	PrecacheScriptSound( "Headcrab.Attack" );
@@ -228,7 +228,7 @@ void CNPC_Headcrab::Touch( CBaseEntity *pOther )
 			{
 				Event_Gibbed();
 				// Throw headcrab guts 
-				CGib::SpawnSpecificGibs( this, HEADCRAB_GUTS_GIB_COUNT, 300, 400, "models/gibs/hc_gibs.mdl");
+				CGib::SpawnSpecificGibs( this, HEADCRAB_GUTS_GIB_COUNT, 300, 400, "models/hl1/gibs/hc_gibs.mdl");
 			}
 		
 		}
@@ -628,7 +628,7 @@ unsigned int CNPC_BabyCrab::PhysicsSolidMaskForEntity( void ) const
 void CNPC_BabyCrab::Spawn( void )
 {
 	CNPC_Headcrab::Spawn();
-	SetModel( "models/baby_headcrab.mdl" );
+	SetModel( "models/hl1/baby_headcrab.mdl" );
 	m_nRenderMode = kRenderTransTexture;
 
 	SetRenderColor( 255, 255, 255, 192 );
@@ -640,7 +640,7 @@ void CNPC_BabyCrab::Spawn( void )
 
 void CNPC_BabyCrab::Precache( void )
 {
-	PrecacheModel( "models/baby_headcrab.mdl" );
+	PrecacheModel( "models/hl1/baby_headcrab.mdl" );
 	CNPC_Headcrab::Precache();
 }
 

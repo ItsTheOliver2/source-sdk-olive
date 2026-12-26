@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: Ammo boxes for HL1
 //
@@ -16,7 +16,7 @@
 //	>> Crossbow bolts
 // ========================================================================
 #define AMMO_CROSSBOW_GIVE	5
-#define AMMO_CROSSBOW_MODEL	"models/w_crossbow_clip.mdl"
+#define AMMO_CROSSBOW_MODEL	"models/hl1/w_crossbow_clip.mdl"
 
 class CCrossbowAmmo : public CHL1Item
 {
@@ -54,7 +54,7 @@ PRECACHE_REGISTER(ammo_crossbow);
 //	>> Egon ammo
 // ========================================================================
 #define AMMO_EGON_GIVE		20
-#define AMMO_EGON_MODEL		"models/w_chainammo.mdl"
+#define AMMO_EGON_MODEL		"models/hl1/w_chainammo.mdl"
 
 class CEgonAmmo : public CHL1Item
 {
@@ -92,7 +92,7 @@ PRECACHE_REGISTER(ammo_egonclip);
 //	>> Gauss ammo
 // ========================================================================
 #define AMMO_GAUSS_GIVE		20
-#define AMMO_GAUSS_MODEL	"models/w_gaussammo.mdl"
+#define AMMO_GAUSS_MODEL	"models/hl1/w_gaussammo.mdl"
 
 class CGaussAmmo : public CHL1Item
 {
@@ -130,7 +130,7 @@ PRECACHE_REGISTER(ammo_gaussclip);
 //	>> Glock ammo
 // ========================================================================
 #define AMMO_GLOCK_GIVE		18
-#define AMMO_GLOCK_MODEL	"models/w_9mmclip.mdl"
+#define AMMO_GLOCK_MODEL	"models/hl1/w_9mmclip.mdl"
 
 class CGlockAmmo : public CHL1Item
 {
@@ -170,7 +170,7 @@ PRECACHE_REGISTER(ammo_9mmclip);
 //	>> MP5 ammo
 // ========================================================================
 #define AMMO_MP5_GIVE		50
-#define AMMO_MP5_MODEL		"models/w_9mmARclip.mdl"
+#define AMMO_MP5_MODEL		"models/hl1/w_9mmARclip.mdl"
 
 class CMP5AmmoClip : public CHL1Item
 {
@@ -210,7 +210,7 @@ PRECACHE_REGISTER(ammo_9mmar);
 //	>> MP5Chain (?) ammo
 // ========================================================================
 #define AMMO_MP5CHAIN_GIVE		200
-#define AMMO_MP5CHAIN_MODEL		"models/w_chainammo.mdl"
+#define AMMO_MP5CHAIN_MODEL		"models/hl1/w_chainammo.mdl"
 
 class CMP5Chainammo : public CHL1Item
 {
@@ -248,7 +248,7 @@ PRECACHE_REGISTER(ammo_9mmbox);
 //	>> MP5 grenades
 // ========================================================================
 #define AMMO_MP5GRENADE_GIVE		2
-#define AMMO_MP5GRENADE_MODEL		"models/w_ARgrenade.mdl"
+#define AMMO_MP5GRENADE_MODEL		"models/hl1/w_ARgrenade.mdl"
 
 class CMP5AmmoGrenade : public CHL1Item
 {
@@ -288,7 +288,7 @@ PRECACHE_REGISTER(ammo_argrenades);
 //	>> 357 ammo
 // ========================================================================
 #define AMMO_357_GIVE		6
-#define AMMO_357_MODEL		"models/w_357ammobox.mdl"
+#define AMMO_357_MODEL		"models/hl1/w_357ammobox.mdl"
 
 class CPythonAmmo : public CHL1Item
 {
@@ -326,7 +326,7 @@ PRECACHE_REGISTER(ammo_357);
 //	>> RPG rockets
 // ========================================================================
 #define AMMO_RPG_GIVE		1
-#define AMMO_RPG_MODEL		"models/w_rpgammo.mdl"
+#define AMMO_RPG_MODEL		"models/hl1/w_rpgammo.mdl"
 
 class CRpgAmmo : public CHL1Item
 {
@@ -376,7 +376,7 @@ PRECACHE_REGISTER(ammo_rpgclip);
 //	>> Shotgun ammo
 // ========================================================================
 #define AMMO_SHOTGUN_GIVE		12
-#define AMMO_SHOTGUN_MODEL		"models/w_shotbox.mdl"
+#define AMMO_SHOTGUN_MODEL		"models/hl1/w_shotbox.mdl"
 
 class CShotgunAmmo : public CHL1Item
 {

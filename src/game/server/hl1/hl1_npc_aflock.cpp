@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: Bullseyes act as targets for other NPC's to attack and to trigger
 //			events 
@@ -176,8 +176,8 @@ void CNPC_FlockingFlyerFlock::Spawn( void )
 //=========================================================
 void CNPC_FlockingFlyerFlock::Precache( void )
 {
-	//PRECACHE_MODEL("models/aflock.mdl");		
-	PrecacheModel("models/boid.mdl");		
+	//PRECACHE_MODEL("models/hl1/aflock.mdl");		
+	PrecacheModel("models/hl1/boid.mdl");		
 
 	PrecacheFlockSounds();
 }
@@ -260,8 +260,8 @@ void CNPC_FlockingFlyer::SpawnCommonCode( )
 	m_flFieldOfView	= 0.2;
 	m_flTempVar		= 0;
 
-	//SET_MODEL(ENT(pev), "models/aflock.mdl");
-	SetModel( "models/boid.mdl" );
+	//SET_MODEL(ENT(pev), "models/hl1/aflock.mdl");
+	SetModel( "models/hl1/boid.mdl" );
 
 //	UTIL_SetSize(this, Vector(0,0,0), Vector(0,0,0));
 	UTIL_SetSize(this, Vector(-5,-5,0), Vector(5,5,2));
@@ -271,8 +271,8 @@ void CNPC_FlockingFlyer::SpawnCommonCode( )
 //=========================================================
 void CNPC_FlockingFlyer::Precache( )
 {
-	//PRECACHE_MODEL("models/aflock.mdl");
-	PrecacheModel("models/boid.mdl");
+	//PRECACHE_MODEL("models/hl1/aflock.mdl");
+	PrecacheModel("models/hl1/boid.mdl");
 	CNPC_FlockingFlyerFlock::PrecacheFlockSounds();
 
 	PrecacheScriptSound( "FlockingFlyer.Alert" );

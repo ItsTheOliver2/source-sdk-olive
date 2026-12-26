@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -99,7 +99,7 @@ void CNPC_Roach::Spawn()
 {
 	Precache( );
 
-	SetModel( "models/roach.mdl" );
+	SetModel( "models/hl1/roach.mdl" );
 	UTIL_SetSize( this, Vector( -1, -1, 0 ), Vector( 1, 1, 2 ) );
 
 	SetSolid( SOLID_BBOX );
@@ -131,7 +131,7 @@ void CNPC_Roach::Spawn()
 //=========================================================
 void CNPC_Roach::Precache()
 {
-	PrecacheModel("models/roach.mdl");
+	PrecacheModel("models/hl1/roach.mdl");
 
 	PrecacheScriptSound( "Roach.Walk" );
 	PrecacheScriptSound( "Roach.Die" );

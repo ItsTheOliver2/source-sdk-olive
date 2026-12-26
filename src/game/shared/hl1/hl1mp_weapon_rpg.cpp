@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose:		RPG
 //
@@ -129,7 +129,7 @@ CRpgRocket::CRpgRocket()
 //-----------------------------------------------------------------------------
 void CRpgRocket::Precache( void )
 {
-	PrecacheModel( "models/rpgrocket.mdl" );
+	PrecacheModel( "models/hl1/rpgrocket.mdl" );
 	PrecacheModel( "sprites/animglow01.vmt" );
 
 	PrecacheScriptSound( "Weapon_RPG.RocketIgnite" );
@@ -147,7 +147,7 @@ void CRpgRocket::Spawn( void )
 	Precache();
 
 	SetSolid( SOLID_BBOX );
-	SetModel("models/rpgrocket.mdl");
+	SetModel("models/hl1/rpgrocket.mdl");
 	UTIL_SetSize( this, -Vector(0,0,0), Vector(0,0,0) );
 
 	SetTouch( &CRpgRocket::RocketTouch );

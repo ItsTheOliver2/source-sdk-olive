@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -41,7 +41,7 @@ void CGrenadeSpit::Spawn( void )
 
 	// FIXME, if these is a sprite, then we need a base class derived from CSprite rather than
 	// CBaseAnimating.  pev->scale becomes m_flSpriteScale in that case.
-	SetModel( "models/spitball_large.mdl" );
+	SetModel( "models/hl1/spitball_large.mdl" );
 	UTIL_SetSize(this, Vector(-3, -3, -3), Vector(3, 3, 3));
 
 	m_nRenderMode		= kRenderTransAdd;
@@ -72,17 +72,17 @@ void CGrenadeSpit::SetSpitSize(int nSize)
 	{
 		case SPIT_LARGE:
 		{
-			SetModel( "models/spitball_large.mdl" );
+			SetModel( "models/hl1/spitball_large.mdl" );
 			break;
 		}
 		case SPIT_MEDIUM:
 		{
-			SetModel( "models/spitball_medium.mdl" );
+			SetModel( "models/hl1/spitball_medium.mdl" );
 			break;
 		}
 		case SPIT_SMALL:
 		{
-			SetModel( "models/spitball_small.mdl" );
+			SetModel( "models/hl1/spitball_small.mdl" );
 			break;
 		}
 	}
@@ -156,9 +156,9 @@ void CGrenadeSpit::Precache( void )
 {
 	m_nSquidSpitSprite = PrecacheModel("sprites/bigspit.vmt");// client side spittle.
 
-	PrecacheModel("models/spitball_large.mdl"); 
-	PrecacheModel("models/spitball_medium.mdl"); 
-	PrecacheModel("models/spitball_small.mdl"); 
+	PrecacheModel("models/hl1/spitball_large.mdl"); 
+	PrecacheModel("models/hl1/spitball_medium.mdl"); 
+	PrecacheModel("models/hl1/spitball_small.mdl"); 
 
 	PrecacheScriptSound( "GrenadeSpit.Acid" );	
 	PrecacheScriptSound( "GrenadeSpit.Hit" );	

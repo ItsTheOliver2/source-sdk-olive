@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: Bullseyes act as targets for other NPC's to attack and to trigger
 //			events 
@@ -289,7 +289,7 @@ void CNPC_Tentacle::Spawn( )
 	m_iHealth			= 75;
 	SetSequence( 0 );
 
-	SetModel( "models/tentacle2.mdl" );
+	SetModel( "models/hl1/tentacle2.mdl" );
 	UTIL_SetSize( this, Vector( -32, -32, 0 ), Vector( 32, 32, 64 ) );
 
 	// Use our hitboxes to determine our render bounds
@@ -336,7 +336,7 @@ void CNPC_Tentacle::UpdateOnRemove( void )
 
 void CNPC_Tentacle::Precache( )
 {
-	PrecacheModel("models/tentacle2.mdl");
+	PrecacheModel("models/hl1/tentacle2.mdl");
 
 	PrecacheScriptSound( "Tentacle.Flies" );
 	PrecacheScriptSound( "Tentacle.Squirm" );

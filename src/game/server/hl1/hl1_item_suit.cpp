@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -18,7 +18,7 @@
 
 #define SF_SUIT_SHORTLOGON		0x0001
 
-#define SUIT_MODEL "models/w_suit.mdl"
+#define SUIT_MODEL "models/hl1/w_suit.mdl"
 
 extern int gEvilImpulse101;
 

@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2005, Valve Corporation, All rights reserved. ============//
+//========= Copyright Â© 1996-2005, Valve Corporation, All rights reserved. ============//
 //
 // Purpose: 
 //
@@ -117,7 +117,7 @@ void CNPC_GMan::Spawn()
 
 	BaseClass::Spawn();
 
-	SetModel( "models/gman.mdl" );
+	SetModel( "models/hl1/gman.mdl" );
 
 	SetHullType(HULL_HUMAN);
 	SetHullSizeNormal();
@@ -140,7 +140,7 @@ void CNPC_GMan::Spawn()
 //=========================================================
 void CNPC_GMan::Precache()
 {
-	PrecacheModel( "models/gman.mdl" );
+	PrecacheModel( "models/hl1/gman.mdl" );
 }	
 
 
