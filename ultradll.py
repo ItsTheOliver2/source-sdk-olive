@@ -157,6 +157,7 @@ def write_mod(picks):
     os.makedirs(MOD + '/bin', exist_ok=True)
     os.makedirs(MOD + '/scripts', exist_ok=True)
     # bring over what the earlier setup steps made
+    # Merge the selected games' assets into the shared UltraDLL output.
     copies = []
     if '4' in picks:
         copies += [('mod_cstrike', d) for d in ('maps', 'materials', 'models', 'resource', 'scripts', 'sound')]
