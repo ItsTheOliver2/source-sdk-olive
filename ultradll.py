@@ -15,6 +15,8 @@ GAMES = {
     '2': ('Episodes', 'episodic', [STEAM + '/Half-Life 2/ep2', STEAM + '/Half-Life 2/episodic']),
     '3': ('Portal', 'portal', [STEAM + '/Portal/portal']),
     '4': ('CS:S weapons', 'hl2', [STEAM + '/counter-strike source/cstrike']),
+    # Half-Life: Source supplies game content; UltraDLL uses the SDK's HL2 code.
+    '5': ('Half-Life: Source', 'hl2', [STEAM + '/Half-Life 2/hl1']),
 }
 
 def read(path):
