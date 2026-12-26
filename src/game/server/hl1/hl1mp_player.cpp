@@ -55,8 +55,8 @@ void TE_PlayerAnimEvent( CBasePlayer *pPlayer, PlayerAnimEvent_t event, int nDat
 
 extern int	gEvilImpulse101;
 
-LINK_ENTITY_TO_CLASS( player_mp, CHL1MP_Player );
-PRECACHE_REGISTER( player_mp );
+LINK_ENTITY_TO_CLASS( player_mp_hl1, CHL1MP_Player );
+PRECACHE_REGISTER( player_mp_hl1 );
 
 IMPLEMENT_SERVERCLASS_ST( CHL1MP_Player, DT_HL1MP_PLAYER )
 	SendPropExclude( "DT_BaseAnimating", "m_flPoseParameter" ),
@@ -161,8 +161,8 @@ void CHL1MP_Player::DoAnimationEvent( PlayerAnimEvent_t event, int nData )
 
 void CHL1MP_Player::GiveDefaultItems( void )
 {
-    GiveNamedItem( "weapon_crowbar" );
-    GiveNamedItem( "weapon_glock" );
+    GiveNamedItem( "weapon_hl1_crowbar" );
+    GiveNamedItem( "weapon_hl1_glock" );
 
     CBasePlayer::GiveAmmo( 68, "9mmRound" );
 }
