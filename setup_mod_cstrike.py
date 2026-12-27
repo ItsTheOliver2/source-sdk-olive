@@ -157,5 +157,5 @@ finally:
 
 missing = [n for n in ('client.so', 'server.so') if not os.path.exists(f'{MOD}/bin/{n}')]
 if code or missing:
-    sys.exit('BUILD FAILED. Send Claude src/buildhl2_32.log')
+    sys.exit(f'BUILD FAILED. The log is at {REPO}/src/buildhl2_32.log')
 print('\nDone. Built into', MOD + '/bin')
