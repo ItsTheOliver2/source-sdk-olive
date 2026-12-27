@@ -11,19 +11,19 @@
 #include	"cbase.h"
 #include	"beam_shared.h"
 #include	"Sprite.h"
-#include	"AI_Default.h"
-#include	"AI_Task.h"
-#include	"AI_Schedule.h"
-#include	"AI_Node.h"
-#include	"AI_Hull.h"
-#include	"AI_Hint.h"
-#include	"AI_Route.h"
-#include	"AI_Memory.h"
+#include	"ai_default.h"
+#include	"ai_task.h"
+#include	"ai_schedule.h"
+#include	"ai_node.h"
+#include	"ai_hull.h"
+#include	"ai_hint.h"
+#include	"ai_route.h"
+#include	"ai_memory.h"
 #include	"hl1_npc_gargantua.h"
 #include	"soundent.h"
 #include	"game.h"
-#include	"NPCEvent.h"
-#include	"EntityList.h"
+#include	"npcevent.h"
+#include	"entitylist.h"
 #include	"activitylist.h"
 #include	"animation.h"
 #include	"basecombatweapon.h"
@@ -151,10 +151,10 @@ BEGIN_DATADESC(CStomp)
 	DEFINE_FIELD( m_pOwner, FIELD_CLASSPTR ),
 END_DATADESC()
 
-LINK_ENTITY_TO_CLASS( garg_stomp_hl1, CStomp );
+LINK_ENTITY_TO_CLASS( garg_stomp, CStomp );
 CStomp *CStomp::StompCreate( Vector &origin, Vector &end, float speed, CBaseEntity* pOwner )
 {
-	CStomp *pStomp = (CStomp*)CreateEntityByName( "garg_stomp_hl1" );
+	CStomp *pStomp = (CStomp*)CreateEntityByName( "garg_stomp" );
 
 	pStomp->SetAbsOrigin( origin );
 	Vector dir = (end - origin);
@@ -184,7 +184,7 @@ void CStomp::Spawn( void )
 	Precache();
 
 	SetNextThink( gpGlobals->curtime );
-	SetClassname( "garg_stomp_hl1" );
+	SetClassname( "garg_stomp" );
 	m_flDmgTime = gpGlobals->curtime;
 
 	m_uiFramerate = 30;

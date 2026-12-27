@@ -7,14 +7,14 @@
 
 #include "cbase.h"
 #include "game.h"
-#include "AI_Default.h"
-#include "AI_Schedule.h"
-#include "AI_Hull.h"
-#include "AI_Route.h"
-#include "AI_Hint.h"
-#include "AI_Navigator.h"
-#include "AI_Senses.h"
-#include "NPCEvent.h"
+#include "ai_default.h"
+#include "ai_schedule.h"
+#include "ai_hull.h"
+#include "ai_route.h"
+#include "ai_hint.h"
+#include "ai_navigator.h"
+#include "ai_senses.h"
+#include "npcevent.h"
 #include "animation.h"
 #include "hl1_npc_bullsquid.h"
 #include "gib.h"
@@ -119,7 +119,7 @@ private:
 
 };
 
-LINK_ENTITY_TO_CLASS( squidspit_hl1, CSquidSpit );
+LINK_ENTITY_TO_CLASS( squidspit, CSquidSpit );
 
 BEGIN_DATADESC( CSquidSpit )
 	DEFINE_FIELD( m_nSquidSpitSprite, FIELD_INTEGER ),
@@ -141,7 +141,7 @@ void CSquidSpit:: Spawn( void )
 	Precache();
 
 	SetMoveType ( MOVETYPE_FLY );
-	SetClassname( "squidspit_hl1" );
+	SetClassname( "squidspit" );
 	
 	SetSolid( SOLID_BBOX );
 
@@ -158,7 +158,7 @@ void CSquidSpit:: Spawn( void )
 
 void CSquidSpit::Shoot( CBaseEntity *pOwner, Vector vecStart, Vector vecVelocity )
 {
-	CSquidSpit *pSpit = CREATE_ENTITY( CSquidSpit, "squidspit_hl1" );
+	CSquidSpit *pSpit = CREATE_ENTITY( CSquidSpit, "squidspit" );
 	pSpit->Spawn();
 	
 	UTIL_SetOrigin( pSpit, vecStart );

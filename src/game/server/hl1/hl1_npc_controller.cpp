@@ -13,20 +13,20 @@
 //=============================================================================//
 
 #include	"cbase.h"
-#include	"AI_Default.h"
-#include	"AI_Task.h"
-#include	"AI_Schedule.h"
-#include	"AI_Node.h"
-#include	"AI_Hull.h"
-#include	"AI_Hint.h"
-#include	"AI_Route.h"
-#include	"AI_Navigator.h"
+#include	"ai_default.h"
+#include	"ai_task.h"
+#include	"ai_schedule.h"
+#include	"ai_node.h"
+#include	"ai_hull.h"
+#include	"ai_hint.h"
+#include	"ai_route.h"
+#include	"ai_navigator.h"
 //#include	"hl1_npc_controller.h"
 #include	"ai_basenpc_flyer.h"
 #include	"soundent.h"
 #include	"game.h"
-#include	"NPCEvent.h"
-#include	"EntityList.h"
+#include	"npcevent.h"
+#include	"entitylist.h"
 #include	"activitylist.h"
 #include	"animation.h"
 #include	"basecombatweapon.h"
@@ -35,7 +35,7 @@
 #include	"engine/IEngineSound.h"
 #include	"ammodef.h"
 #include	"Sprite.h"
-#include	"AI_MoveProbe.h"
+#include	"ai_moveprobe.h"
 
 
 //=========================================================
@@ -274,8 +274,8 @@ void CNPC_Controller::Precache()
 
 	PrecacheModel( "sprites/xspark4.vmt");
 
-	UTIL_PrecacheOther( "controller_energy_ball_hl1" );	
-	UTIL_PrecacheOther( "controller_head_ball_hl1" );
+	UTIL_PrecacheOther( "controller_energy_ball" );	
+	UTIL_PrecacheOther( "controller_head_ball" );
 
 	PrecacheScriptSound( "Controller.Pain" );
 	PrecacheScriptSound( "Controller.Alert" );
@@ -421,7 +421,7 @@ void CNPC_Controller::HandleAnimEvent( animevent_t *pEvent )
 			CBroadcastRecipientFilter filter;
 			te->DynamicLight( filter, 0.0, &vecStart, 255, 192, 64, 0, 1 /*radius*/, 0.1, 32 );
 
-			CAI_BaseNPC *pBall = (CAI_BaseNPC*)Create( "controller_head_ball_hl1", vecStart, angleGun );
+			CAI_BaseNPC *pBall = (CAI_BaseNPC*)Create( "controller_head_ball", vecStart, angleGun );
 
 			pBall->SetAbsVelocity( Vector(0,0,32) );
 			pBall->SetEnemy( GetEnemy() );
@@ -666,7 +666,7 @@ void CNPC_Controller::RunTask ( const Task_t *pTask )
 				vecDir = vecDir + Vector( random->RandomFloat( -delta, delta ), random->RandomFloat( -delta, delta ), random->RandomFloat( -delta, delta ) ) * sk_controller_speedball.GetFloat();
 
 				vecSrc = vecSrc + vecDir * (gpGlobals->curtime - m_flShootTime);
-				CAI_BaseNPC *pBall = (CAI_BaseNPC*)Create( "controller_energy_ball_hl1", vecSrc, GetAbsAngles(), this );
+				CAI_BaseNPC *pBall = (CAI_BaseNPC*)Create( "controller_energy_ball", vecSrc, GetAbsAngles(), this );
 				pBall->SetAbsVelocity( vecDir );
 
 //				DevMsg( 2, "controller shooting energy ball\n" );
@@ -1043,7 +1043,7 @@ void CNPC_Controller::MoveToTarget( float flInterval, const Vector &vecMoveTarge
 // Controller bouncy ball attack
 //=========================================================
 
-LINK_ENTITY_TO_CLASS( controller_head_ball_hl1, CNPC_ControllerHeadBall );
+LINK_ENTITY_TO_CLASS( controller_head_ball, CNPC_ControllerHeadBall );
 
 BEGIN_DATADESC( CNPC_ControllerHeadBall )
 
@@ -1209,7 +1209,7 @@ void CNPC_ControllerHeadBall::KillThink( void )
 // Controller Zap attack
 //=========================================================
 
-LINK_ENTITY_TO_CLASS( controller_energy_ball_hl1, CNPC_ControllerZapBall );
+LINK_ENTITY_TO_CLASS( controller_energy_ball, CNPC_ControllerZapBall );
 
 BEGIN_DATADESC( CNPC_ControllerZapBall )
 

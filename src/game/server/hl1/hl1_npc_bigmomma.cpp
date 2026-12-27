@@ -6,17 +6,17 @@
 //
 //=============================================================================//
 #include	"cbase.h"
-#include	"AI_Default.h"
-#include	"AI_Task.h"
-#include	"AI_Schedule.h"
-#include	"AI_Node.h"
-#include	"AI_Hull.h"
-#include	"AI_Hint.h"
-#include	"AI_Route.h"
+#include	"ai_default.h"
+#include	"ai_task.h"
+#include	"ai_schedule.h"
+#include	"ai_node.h"
+#include	"ai_hull.h"
+#include	"ai_hint.h"
+#include	"ai_route.h"
 #include	"soundent.h"
 #include	"game.h"
-#include	"NPCEvent.h"
-#include	"EntityList.h"
+#include	"npcevent.h"
+#include	"entitylist.h"
 #include	"activitylist.h"
 #include	"animation.h"
 #include	"basecombatweapon.h"
@@ -25,7 +25,7 @@
 #include	"engine/IEngineSound.h"
 #include	"ammodef.h"
 #include	"hl1_ai_basenpc.h"
-#include	"AI_Navigator.h"
+#include	"ai_navigator.h"
 #include	"decals.h"
 #include	"effect_dispatch_data.h"
 #include	"te_effect_dispatch.h"
@@ -129,7 +129,7 @@ public:
 	CSprite* pSprite;
 };
 
-LINK_ENTITY_TO_CLASS( bmortar_hl1, CBMortar );
+LINK_ENTITY_TO_CLASS( bmortar, CBMortar );
 
 BEGIN_DATADESC( CBMortar )
 	DEFINE_FIELD( m_maxFrame, FIELD_INTEGER ),
@@ -167,7 +167,7 @@ public:
 	COutputEvent m_OnAnimationEvent;
 };
 
-LINK_ENTITY_TO_CLASS( info_bigmomma_hl1, CInfoBM );
+LINK_ENTITY_TO_CLASS( info_bigmomma, CInfoBM );
 
 BEGIN_DATADESC( CInfoBM )
 	DEFINE_FIELD( m_flRadius, FIELD_FLOAT ),
@@ -264,7 +264,7 @@ public:
 	{
 		CInfoBM *pTarget = (CInfoBM*)GetTarget();
 
-		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma_hl1" ) )
+		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma" ) )
 		{
 			return STRING( pTarget->m_iszReachSequence );	// netname holds node sequence
 		}
@@ -277,7 +277,7 @@ public:
 	{
 		CInfoBM *pTarget = (CInfoBM *)GetTarget();
 
-		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma_hl1" ) )
+		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma" ) )
 		{
 			return STRING( pTarget->m_iszPreSequence );
 		}
@@ -288,7 +288,7 @@ public:
 	{
 		CInfoBM *pTarget = (CInfoBM *)GetTarget();
 
-		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma_hl1" ) )
+		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma" ) )
 		{
 			return pTarget->m_flDelay;	// Speed holds node delay
 		}
@@ -299,7 +299,7 @@ public:
 	{
 		CInfoBM *pTarget = (CInfoBM *)GetTarget();
 
-		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma_hl1" ) )
+		if ( pTarget && FClassnameIs( pTarget, "info_bigmomma" ) )
 		{
 			return pTarget->m_flRadius;	// Scale holds node delay
 		}
@@ -1137,7 +1137,7 @@ void MortarSpray( const Vector &position, const Vector &direction, int spriteMod
 void CBMortar:: Spawn( void )
 {
 	SetMoveType( MOVETYPE_FLYGRAVITY );
-	SetClassname( "bmortar_hl1" );
+	SetClassname( "bmortar" );
 	
 	SetSolid( SOLID_BBOX );
 
@@ -1186,7 +1186,7 @@ void CBMortar::Animate( void )
 
 CBMortar *CBMortar::Shoot( CBaseEntity *pOwner, Vector vecStart, Vector vecVelocity )
 {
-	CBMortar *pSpit = CREATE_ENTITY( CBMortar, "bmortar_hl1" ); 
+	CBMortar *pSpit = CREATE_ENTITY( CBMortar, "bmortar" ); 
 	pSpit->Spawn();
 	
 	UTIL_SetOrigin( pSpit, vecStart );

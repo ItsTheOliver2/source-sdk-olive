@@ -9,7 +9,7 @@
 
 #include "hl1_player_shared.h"
 
-LINK_ENTITY_TO_CLASS( basehl1combatweapon_hl1, CBaseHL1CombatWeapon );
+LINK_ENTITY_TO_CLASS( basehl1combatweapon, CBaseHL1CombatWeapon );
 
 IMPLEMENT_NETWORKCLASS_ALIASED( BaseHL1CombatWeapon , DT_BaseHL1CombatWeapon )
 

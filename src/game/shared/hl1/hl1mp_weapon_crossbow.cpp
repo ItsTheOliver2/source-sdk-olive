@@ -6,10 +6,10 @@
 //=============================================================================//
 
 #include "cbase.h"
-#include "NPCEvent.h"
+#include "npcevent.h"
 #include "hl1mp_basecombatweapon_shared.h"
 //#include "basecombatcharacter.h"
-//#include "AI_BaseNPC.h"
+//#include "ai_basenpc.h"
 #ifdef CLIENT_DLL
 #include "c_baseplayer.h"
 #else
@@ -33,7 +33,7 @@
 #include "te_effect_dispatch.h"
 #endif
 
-#define BOLT_MODEL			"models/hl1/crossbow_bolt_hl1.mdl"
+#define BOLT_MODEL			"models/hl1/crossbow_bolt.mdl"
 
 #define BOLT_AIR_VELOCITY	2000
 #define BOLT_WATER_VELOCITY	1000
@@ -75,7 +75,7 @@ public:
 private:
     bool m_bExplode;
 };
-LINK_ENTITY_TO_CLASS( crossbow_bolt_hl1, CCrossbowBolt );
+LINK_ENTITY_TO_CLASS( crossbow_bolt, CCrossbowBolt );
 
 BEGIN_DATADESC( CCrossbowBolt )
 	// Function Pointers
@@ -87,7 +87,7 @@ END_DATADESC()
 CCrossbowBolt *CCrossbowBolt::BoltCreate( const Vector &vecOrigin, const QAngle &angAngles, CBasePlayer *pentOwner )
 {
 	// Create a new entity with CCrossbowBolt private data
-	CCrossbowBolt *pBolt = (CCrossbowBolt *)CreateEntityByName( "crossbow_bolt_hl1" );
+	CCrossbowBolt *pBolt = (CCrossbowBolt *)CreateEntityByName( "crossbow_bolt" );
 	UTIL_SetOrigin( pBolt, vecOrigin );
 	pBolt->SetAbsAngles( angAngles );
 	pBolt->Spawn();
@@ -336,9 +336,9 @@ BEGIN_PREDICTION_DATA( CWeaponCrossbow )
 #endif
 END_PREDICTION_DATA()
 
-LINK_ENTITY_TO_CLASS( weapon_hl1_crossbow, CWeaponCrossbow );
+LINK_ENTITY_TO_CLASS( weapon_crossbow, CWeaponCrossbow );
 
-PRECACHE_WEAPON_REGISTER( weapon_hl1_crossbow );
+PRECACHE_WEAPON_REGISTER( weapon_crossbow );
 
 //IMPLEMENT_SERVERCLASS_ST( CWeaponCrossbow, DT_WeaponCrossbow )
 //END_SEND_TABLE()
@@ -381,7 +381,7 @@ CWeaponCrossbow::CWeaponCrossbow( void )
 void CWeaponCrossbow::Precache( void )
 {
 #ifndef CLIENT_DLL
-	UTIL_PrecacheOther( "crossbow_bolt_hl1" );
+	UTIL_PrecacheOther( "crossbow_bolt" );
 #endif
 
 	PrecacheScriptSound( "Weapon_Crossbow.BoltHitBody" );

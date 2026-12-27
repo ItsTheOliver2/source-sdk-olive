@@ -11,7 +11,13 @@
 #define HL1_AI_BASENPC_H
 
 #pragma warning(push)
+#pragma push_macro("min")
+#pragma push_macro("max")
+#undef min
+#undef max
 #include <set>
+#pragma pop_macro("max")
+#pragma pop_macro("min")
 #pragma warning(pop)
 
 #ifdef _WIN32
@@ -20,7 +26,7 @@
 
 
 #include "ai_basenpc.h"
-#include "AI_Motor.h"
+#include "ai_motor.h"
 //=============================================================================
 // >> CHL1NPCTalker
 //=============================================================================

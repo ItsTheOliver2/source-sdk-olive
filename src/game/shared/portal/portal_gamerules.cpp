@@ -1277,6 +1277,12 @@ CAmmoDef *GetAmmoDef()
 		def.AddAmmoType("CombineHeavyCannon",	DMG_BULLET,				TRACER_LINE,			40,	40, NULL, 1.5 * 750 * 12, AMMO_FORCE_DROP_IF_CARRIED ); // hit like a 100 kg weight at 750 ft/s
 		def.AddAmmoType("ammo_proto1",			DMG_BULLET,				TRACER_LINE,			0, 0, 10, 0, 0 );
 #endif // HL2_EPISODIC
+#ifdef CSS_WEAPONS_IN_HL2
+		def.AddAmmoType("45ACP", DMG_BULLET, TRACER_LINE_AND_WHIZ, "sk_plr_dmg_45acp", "sk_npc_dmg_45acp", "sk_max_45acp", BULLET_IMPULSE(200, 1225), 0 );
+		def.AddAmmoType("357SIG", DMG_BULLET, TRACER_LINE_AND_WHIZ, "sk_plr_dmg_357sig", "sk_npc_dmg_357sig", "sk_max_357sig", BULLET_IMPULSE(200, 1225), 0 );
+		def.AddAmmoType("556mm", DMG_BULLET, TRACER_LINE_AND_WHIZ, "sk_plr_dmg_556mm", "sk_npc_dmg_556mm", "sk_max_556mm", BULLET_IMPULSE(200, 1225), 0 );
+		def.AddAmmoType("762mm", DMG_BULLET, TRACER_LINE_AND_WHIZ, "sk_plr_dmg_762mm", "sk_npc_dmg_762mm", "sk_max_762mm", BULLET_IMPULSE(200, 1225), 0 );
+#endif // CSS_WEAPONS_IN_HL2
 	}
 
 	return &def;

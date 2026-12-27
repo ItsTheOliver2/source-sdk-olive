@@ -6,17 +6,17 @@
 //
 //=============================================================================//
 #include	"cbase.h"
-#include	"AI_Default.h"
-#include	"AI_Task.h"
-#include	"AI_Schedule.h"
-#include	"AI_Node.h"
-#include	"AI_Hull.h"
-#include	"AI_Hint.h"
-#include	"AI_Route.h"
+#include	"ai_default.h"
+#include	"ai_task.h"
+#include	"ai_schedule.h"
+#include	"ai_node.h"
+#include	"ai_hull.h"
+#include	"ai_hint.h"
+#include	"ai_route.h"
 #include	"soundent.h"
 #include	"game.h"
-#include	"NPCEvent.h"
-#include	"EntityList.h"
+#include	"npcevent.h"
+#include	"entitylist.h"
 #include	"activitylist.h"
 #include	"animation.h"
 #include	"basecombatweapon.h"
@@ -30,7 +30,7 @@
 #include	"Sprite.h"
 #include	"beam_shared.h"
 #include	"logicrelay.h"
-#include	"AI_Navigator.h"
+#include	"ai_navigator.h"
 
 
 #define N_SCALE		15
@@ -255,7 +255,7 @@ private:
 	DECLARE_DATADESC();
 };
 
-LINK_ENTITY_TO_CLASS( nihilanth_energy_ball_hl1, CNihilanthHVR );
+LINK_ENTITY_TO_CLASS( nihilanth_energy_ball, CNihilanthHVR );
 
 
 BEGIN_DATADESC( CNihilanthHVR )
@@ -337,7 +337,7 @@ void CNPC_Nihilanth::Precache( void )
 {
 	PrecacheModel("models/hl1/nihilanth.mdl");
 	PrecacheModel("sprites/lgtning.vmt");
-	UTIL_PrecacheOther( "nihilanth_energy_ball_hl1" );
+	UTIL_PrecacheOther( "nihilanth_energy_ball" );
 	UTIL_PrecacheOther( "monster_alien_controller" );
 	UTIL_PrecacheOther( "monster_alien_slave" );
 
@@ -447,7 +447,7 @@ bool CNPC_Nihilanth::EmitSphere( void )
 		return false;
 
 	Vector vecSrc = m_hRecharger->GetAbsOrigin();
-	CNihilanthHVR *pEntity = (CNihilanthHVR *)CREATE_ENTITY( CNihilanthHVR,  "nihilanth_energy_ball_hl1" );
+	CNihilanthHVR *pEntity = (CNihilanthHVR *)CREATE_ENTITY( CNihilanthHVR,  "nihilanth_energy_ball" );
 	
 	
 	pEntity->SetAbsOrigin( vecSrc );
@@ -920,7 +920,7 @@ void CNPC_Nihilanth::ShootBalls( void )
 				VectorNormalize( vecDir );
 				vecSrc = vecSrc + vecDir * (gpGlobals->curtime - m_flShootTime);
 				
-				pEntity = (CNihilanthHVR *)CREATE_ENTITY( CNihilanthHVR,  "nihilanth_energy_ball_hl1" );
+				pEntity = (CNihilanthHVR *)CREATE_ENTITY( CNihilanthHVR,  "nihilanth_energy_ball" );
 
 				pEntity->SetAbsOrigin( vecSrc );
 				pEntity->SetAbsAngles( vecAngle );
@@ -937,7 +937,7 @@ void CNPC_Nihilanth::ShootBalls( void )
 				
 				vecSrc = vecSrc + vecDir * (gpGlobals->curtime - m_flShootTime);
 				
-				pEntity = (CNihilanthHVR *)CREATE_ENTITY( CNihilanthHVR,  "nihilanth_energy_ball_hl1" );
+				pEntity = (CNihilanthHVR *)CREATE_ENTITY( CNihilanthHVR,  "nihilanth_energy_ball" );
 
 				pEntity->SetAbsOrigin( vecSrc );
 				pEntity->SetAbsAngles( vecAngle );
@@ -1109,7 +1109,7 @@ void CNPC_Nihilanth::DyingThink( void )
 	pBeam->LiveForTime( 0.5 );
 	
 	GetAttachment( 2, vecSrc, vecAngles ); 
-	CNihilanthHVR *pEntity = (CNihilanthHVR *)CREATE_ENTITY( CNihilanthHVR, "nihilanth_energy_ball_hl1" );
+	CNihilanthHVR *pEntity = (CNihilanthHVR *)CREATE_ENTITY( CNihilanthHVR, "nihilanth_energy_ball" );
 	
 	pEntity->SetAbsOrigin( vecSrc );
 	pEntity->SetAbsAngles( GetAbsAngles() );
@@ -1175,7 +1175,7 @@ void CNPC_Nihilanth::HandleAnimEvent( animevent_t *pEvent )
 
 				GetAttachment( 2, vecSrc, vecAngles ); 
 
-				CNihilanthHVR *pEntity = (CNihilanthHVR *)CREATE_ENTITY( CNihilanthHVR, "nihilanth_energy_ball_hl1" );
+				CNihilanthHVR *pEntity = (CNihilanthHVR *)CREATE_ENTITY( CNihilanthHVR, "nihilanth_energy_ball" );
 				
 				pEntity->SetAbsOrigin( vecSrc );
 				pEntity->SetAbsAngles( vecAngles );
@@ -1238,7 +1238,7 @@ void CNPC_Nihilanth::HandleAnimEvent( animevent_t *pEvent )
 			QAngle vecAngles;
 			GetAttachment( 3, vecSrc, vecAngles ); 
 						
-			CNihilanthHVR *pEntity = (CNihilanthHVR *)CREATE_ENTITY( CNihilanthHVR,  "nihilanth_energy_ball_hl1" );
+			CNihilanthHVR *pEntity = (CNihilanthHVR *)CREATE_ENTITY( CNihilanthHVR,  "nihilanth_energy_ball" );
 
 			pEntity->SetAbsOrigin( vecSrc );
 			pEntity->SetAbsAngles( vecAngles );
@@ -1253,7 +1253,7 @@ void CNPC_Nihilanth::HandleAnimEvent( animevent_t *pEvent )
 		/*
 		Vector vecSrc, vecAngles;
 		GetAttachment( 0, vecSrc, vecAngles ); 
-		CNihilanthHVR *pEntity = (CNihilanthHVR *)Create( "nihilanth_energy_ball_hl1", vecSrc, pev->angles, edict() );
+		CNihilanthHVR *pEntity = (CNihilanthHVR *)Create( "nihilanth_energy_ball", vecSrc, pev->angles, edict() );
 		pEntity->pev->velocity = Vector ( RANDOM_FLOAT( -0.7, 0.7 ), RANDOM_FLOAT( -0.7, 0.7 ), 1.0 ) * 600.0;
 		pEntity->GreenBallInit( );
 		*/

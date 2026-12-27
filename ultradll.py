@@ -1,10 +1,22 @@
 #!/usr/bin/env python3
 """UltraDLL: pick game code, build one client.so/server.so into game/mod_ultra.
 The first game you pick wins when two have a source file with the same name."""
-import glob, os, re, shutil, struct, subprocess, sys
+import glob, os, re, shutil, struct, subprocess, sys, time
 
 REPO = os.path.dirname(os.path.abspath(__file__))
-STEAM = os.path.expanduser('~/.local/share/Steam/steamapps/common')
+WINDOWS = os.name == 'nt'
+
+def steam_common():
+    """steamapps/common; set STEAM_COMMON if your games are in another library."""
+    if os.environ.get('STEAM_COMMON'):
+        return os.environ['STEAM_COMMON'].replace('\\', '/')
+    if WINDOWS:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r'Software\Valve\Steam') as key:
+            return winreg.QueryValueEx(key, 'SteamPath')[0] + '/steamapps/common'
+    return os.path.expanduser('~/.local/share/Steam/steamapps/common')
+
+STEAM = steam_common()
 SDK = STEAM + '/Source SDK Base 2013 Singleplayer'
 SRC = REPO + '/src'
 MOD = REPO + '/game/mod_ultra'
@@ -15,6 +27,7 @@ GAMES = {
     '2': ('Episodes', 'episodic', [STEAM + '/Half-Life 2/ep2', STEAM + '/Half-Life 2/episodic']),
     '3': ('Portal', 'portal', [STEAM + '/Portal/portal']),
     '4': ('CS:S weapons', 'hl2', [STEAM + '/counter-strike source/cstrike']),
+    '5': ('Half-Life: Source (on its own)', 'hl1', [STEAM + '/Half-Life 2/hl1']),
 }
 
 def read(path):
@@ -147,6 +160,9 @@ def choose():
     picks = list(dict.fromkeys(p for p in picks if p in GAMES))
     if not picks:
         sys.exit('nothing selected')
+    if '5' in picks and len(picks) > 1:
+        sys.exit('Half-Life: Source cannot be combined yet: its classes, player and game rules '
+                 'clash with the others. Pick 5 by itself.')
     print('Building:', ' > '.join(GAMES[p][0] for p in picks))
     if input('Go? [Y/n] ').strip().lower().startswith('n'):
         sys.exit('cancelled')
@@ -195,27 +211,95 @@ def clean_objects():
         for path in glob.glob(f'{SRC}/game/{side}/obj_{side}_hl2*'):
             shutil.rmtree(path)
 
+def choose_target():
+    host = '2' if WINDOWS else '1'
+    print('\nOutput:')
+    for key, name in (('1', 'Linux (client.so, server.so)'), ('2', 'Windows (client.dll, server.dll)')):
+        note = '' if key == host else '  (run this script on that system to build it)'
+        print(f'  {key}) {name}{note}')
+    if (input(f'\nWhich output? [{host}]: ').strip() or host) != host:
+        sys.exit('That output cannot be built on this computer.')
+
+def hl1_module():
+    """The HL:S fixes and project files live in fix_hl1.py."""
+    if not os.path.exists(REPO + '/fix_hl1.py'):
+        sys.exit('fix_hl1.py must be next to ultradll.py')
+    sys.path.insert(0, REPO)
+    import fix_hl1
+    fix_hl1.SRC, fix_hl1.MOD, fix_hl1.CONTENT = SRC, MOD, GAMES['5'][2][0]
+    return fix_hl1
+
+def reset_mod(picks):
+    """Drop generated lists and set aside saves made by a different selection."""
+    for folder in ('scripts', 'particles'):
+        shutil.rmtree(f'{MOD}/{folder}', ignore_errors=True)
+    os.makedirs(MOD + '/bin', exist_ok=True)
+    record = MOD + '/ultradll.txt'
+    old = read(record) if os.path.exists(record) else None
+    if os.path.isdir(MOD + '/save') and old != ' '.join(picks):
+        os.rename(MOD + '/save', f'{MOD}/save.old-{int(time.time())}')
+    with open(record, 'w') as f:
+        f.write(' '.join(picks))
+
+def build_linux():
+    code = subprocess.run(['./buildhl2_32'], cwd=SRC).returncode
+    return code, SRC + '/buildhl2_32.log'
+
+def build_windows():
+    vswhere = os.path.join(os.environ.get('ProgramFiles(x86)', 'C:/Program Files (x86)'),
+                           'Microsoft Visual Studio/Installer/vswhere.exe')
+    found = ''
+    if os.path.exists(vswhere):
+        found = subprocess.run([vswhere, '-latest', '-products', '*', '-find',
+                                r'MSBuild\**\Bin\MSBuild.exe'],
+                               capture_output=True, text=True).stdout.strip()
+    if not found:
+        sys.exit('Visual Studio with the C++ desktop tools was not found.')
+    log = SRC + '/ultradll_windows.log'
+    code = subprocess.run([SRC + '/devtools/bin/vpc.exe', '/hl2', '+game', '/mksln',
+                           'ultradll.sln'], cwd=SRC).returncode
+    if code == 0:
+        code = subprocess.run([found.splitlines()[0], 'ultradll.sln', '/m', '/t:Rebuild',
+                               '/p:Configuration=Release', '/fl', f'/flp:logfile={log}'],
+                              cwd=SRC).returncode
+    return code, log
+
 def main():
     picks = choose()
+    choose_target()
     css = '4' in picks
+    hl1 = hl1_module() if '5' in picks else None
     projects = list(dict.fromkeys(GAMES[p][1] for p in picks if p != '4')) or ['hl2']
     if css and not os.path.exists(SRC + '/game/shared/hl2/weapon_css_base.h'):
         sys.exit('run setup_mod_cstrike.py first')
+    if not any(os.path.isdir(folder) for folder in GAMES[picks[0]][2]):
+        sys.exit('content not installed for ' + GAMES[picks[0]][0])
 
     merged = {}
+    if hl1:
+        hl1.fix_sources()
+        hl1.fix_include_case()
+        hl1.fix_old_code()
     for side in ('client', 'server'):
-        text, added = merge(side, projects, css)
-        print(f'{side}: {added} files added to {projects[0]}')
+        if hl1:
+            text = hl1.project(side).replace('"mod_hl1"', '"mod_ultra"')
+        else:
+            text, added = merge(side, projects, css)
+            print(f'{side}: {added} files added to {projects[0]}')
         merged[f'{SRC}/game/{side}/{side}_hl2.vpc'] = text
 
-    write_mod(picks)
+    reset_mod(picks)
+    if hl1:
+        hl1.write_mod()
+    else:
+        write_mod(picks)
     saved = {p: open(p, 'rb').read() for p in merged}
     try:
         for path, text in merged.items():
             with open(path, 'w', encoding='latin1') as f:
                 f.write(text)
         clean_objects()
-        code = subprocess.run(['./buildhl2_32'], cwd=SRC).returncode
+        code, log = build_windows() if WINDOWS else build_linux()
     finally:
         for path, body in saved.items():
             with open(path, 'wb') as f:
@@ -223,8 +307,9 @@ def main():
         clean_objects()  # so later mod_hl2 builds don't reuse these objects
 
     if code:
-        sys.exit('BUILD FAILED. Tell Claude; the log is src/buildhl2_32.log')
-    print(f'\nDone. Run:\nsteam -applaunch 243730 -game "{MOD}" -console -condebug')
+        sys.exit(f'BUILD FAILED. The log is at {log}')
+    launch = f'"{SDK}/hl2.exe"' if WINDOWS else 'steam -applaunch 243730'
+    print(f'\nDone. Run:\n{launch} -game "{MOD}" -console -condebug +maxplayers 1')
 
 if __name__ == '__main__':
     main()

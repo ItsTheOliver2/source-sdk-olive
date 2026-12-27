@@ -69,7 +69,7 @@ BEGIN_DATADESC( CRecharge )
 END_DATADESC()
 
 
-LINK_ENTITY_TO_CLASS(func_recharge_hl1, CRecharge);
+LINK_ENTITY_TO_CLASS(func_recharge, CRecharge);
 
 
 bool CRecharge::KeyValue( const char *szKeyName, const char *szValue )

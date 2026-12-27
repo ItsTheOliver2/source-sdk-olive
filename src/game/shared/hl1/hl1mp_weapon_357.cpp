@@ -6,7 +6,7 @@
 //=============================================================================//
 
 #include "cbase.h"
-#include "NPCEvent.h"
+#include "npcevent.h"
 #include "hl1mp_basecombatweapon_shared.h"
 #ifdef CLIENT_DLL
 #include "c_baseplayer.h"
@@ -73,9 +73,9 @@ BEGIN_PREDICTION_DATA( CWeapon357 )
 #endif
 END_PREDICTION_DATA()
 
-LINK_ENTITY_TO_CLASS( weapon_hl1_357, CWeapon357 );
+LINK_ENTITY_TO_CLASS( weapon_357, CWeapon357 );
 
-PRECACHE_WEAPON_REGISTER( weapon_hl1_357 );
+PRECACHE_WEAPON_REGISTER( weapon_357 );
 
 //IMPLEMENT_SERVERCLASS_ST( CWeapon357, DT_Weapon357 )
 //END_SEND_TABLE()
@@ -101,7 +101,7 @@ void CWeapon357::Precache( void )
 	BaseClass::Precache();
 
 #ifndef CLIENT_DLL
-	UTIL_PrecacheOther( "ammo_357_hl1" );
+	UTIL_PrecacheOther( "ammo_357" );
 #endif
 }
 

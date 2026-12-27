@@ -23,12 +23,12 @@
 #define	SF_NPCMAKER_NO_DROP		64	// Do not adjust for the ground's position when checking for spawn
 
 
-class CNPCMaker : public CBaseEntity
+class CHL1NPCMaker : public CBaseEntity
 {
 public:
-	DECLARE_CLASS( CNPCMaker, CBaseEntity );
+	DECLARE_CLASS( CHL1NPCMaker, CBaseEntity );
 
-	CNPCMaker(void) {}
+	CHL1NPCMaker(void) {}
 
 	void Spawn( void );
 	void Precache( void );

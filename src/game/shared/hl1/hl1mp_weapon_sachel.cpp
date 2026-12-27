@@ -6,7 +6,7 @@
 //=============================================================================//
 
 #include "cbase.h"
-#include "NPCEvent.h"
+#include "npcevent.h"
 #include "hl1_basecombatweapon_shared.h"
 //#include "basecombatweapon.h"
 //#include "basecombatcharacter.h"
@@ -15,7 +15,7 @@
 #else
 #include "player.h"
 #endif
-//#include "AI_BaseNPC.h"
+//#include "ai_basenpc.h"
 //#include "player.h"
 #include "gamerules.h"
 #include "in_buttons.h"
@@ -56,9 +56,9 @@ BEGIN_NETWORK_TABLE( CWeaponSatchel, DT_WeaponSatchel )
 #endif
 END_NETWORK_TABLE()
 
-LINK_ENTITY_TO_CLASS( weapon_hl1_satchel, CWeaponSatchel );
+LINK_ENTITY_TO_CLASS( weapon_satchel, CWeaponSatchel );
 
-PRECACHE_WEAPON_REGISTER( weapon_hl1_satchel );
+PRECACHE_WEAPON_REGISTER( weapon_satchel );
 
 //IMPLEMENT_SERVERCLASS_ST( CWeaponSatchel, DT_WeaponSatchel )
 //END_SEND_TABLE()

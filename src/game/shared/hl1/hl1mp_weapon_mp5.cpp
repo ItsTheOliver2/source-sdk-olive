@@ -8,9 +8,9 @@
 #include "cbase.h"
 //#include "basecombatweapon.h"
 #include "hl1mp_basecombatweapon_shared.h"
-#include "NPCevent.h"
+#include "npcevent.h"
 //#include "basecombatcharacter.h"
-//#include "AI_BaseNPC.h"
+//#include "ai_basenpc.h"
 #ifdef CLIENT_DLL
 #include "hl1/hl1_c_player.h"
 #else
@@ -46,9 +46,9 @@ END_NETWORK_TABLE()
 BEGIN_PREDICTION_DATA( CWeaponMP5 )
 END_PREDICTION_DATA()
 
-LINK_ENTITY_TO_CLASS( weapon_hl1_mp5, CWeaponMP5 );
+LINK_ENTITY_TO_CLASS( weapon_mp5, CWeaponMP5 );
 
-PRECACHE_WEAPON_REGISTER(weapon_hl1_mp5);
+PRECACHE_WEAPON_REGISTER(weapon_mp5);
 
 //IMPLEMENT_SERVERCLASS_ST( CWeaponMP5, DT_WeaponMP5 )
 //END_SEND_TABLE()
@@ -67,7 +67,7 @@ void CWeaponMP5::Precache( void )
 	BaseClass::Precache();
 
 #ifndef CLIENT_DLL
-	UTIL_PrecacheOther( "grenade_mp5_hl1" );
+	UTIL_PrecacheOther( "grenade_mp5" );
 #endif
 }
 
@@ -175,7 +175,7 @@ void CWeaponMP5::SecondaryAttack( void )
 
 #ifdef CLIENT_DLL
 #else
-	CGrenadeMP5 * m_pMyGrenade = (CGrenadeMP5*)Create( "grenade_mp5_hl1", vecSrc, angGrenAngle, GetOwner() );
+	CGrenadeMP5 * m_pMyGrenade = (CGrenadeMP5*)Create( "grenade_mp5", vecSrc, angGrenAngle, GetOwner() );
 	m_pMyGrenade->SetAbsVelocity( vecThrow );
 	m_pMyGrenade->SetLocalAngularVelocity( QAngle( random->RandomFloat( -100, -500 ), 0, 0 ) );
 	m_pMyGrenade->SetMoveType( MOVETYPE_FLYGRAVITY ); 

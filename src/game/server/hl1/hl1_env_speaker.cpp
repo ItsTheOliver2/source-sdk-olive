@@ -9,12 +9,12 @@
 #include "cbase.h"
 #include "player.h"
 #include "mathlib/mathlib.h"
-#include "AI_Speech.h"
+#include "ai_speech.h"
 #include "stringregistry.h"
 #include "gamerules.h"
 #include "game.h"
 #include <ctype.h>
-#include "EntityList.h"
+#include "entitylist.h"
 #include "vstdlib/random.h"
 #include "engine/IEngineSound.h"
 #include "ndebugoverlay.h"
@@ -45,7 +45,7 @@ public:
 	DECLARE_DATADESC();
 };
 
-LINK_ENTITY_TO_CLASS( speaker_hl1, CSpeaker );
+LINK_ENTITY_TO_CLASS( speaker, CSpeaker );
 
 BEGIN_DATADESC( CSpeaker )
 	DEFINE_FIELD( m_preset, FIELD_INTEGER ),

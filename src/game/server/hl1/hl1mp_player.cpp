@@ -55,8 +55,8 @@ void TE_PlayerAnimEvent( CBasePlayer *pPlayer, PlayerAnimEvent_t event, int nDat
 
 extern int	gEvilImpulse101;
 
-LINK_ENTITY_TO_CLASS( player_mp_hl1, CHL1MP_Player );
-PRECACHE_REGISTER( player_mp_hl1 );
+LINK_ENTITY_TO_CLASS( player_mp, CHL1MP_Player );
+PRECACHE_REGISTER( player_mp );
 
 IMPLEMENT_SERVERCLASS_ST( CHL1MP_Player, DT_HL1MP_PLAYER )
 	SendPropExclude( "DT_BaseAnimating", "m_flPoseParameter" ),
@@ -143,7 +143,7 @@ void CHL1MP_Player::Spawn( void )
 		SetModel( "models/hl1/player/mp/gordon/gordon.mdl" );
 
 	BaseClass::Spawn();
-	SetClassname( "player_mp_hl1" );
+	SetClassname( "player_mp" );
 
     GiveDefaultItems();
 	SetPlayerModel();
@@ -161,8 +161,8 @@ void CHL1MP_Player::DoAnimationEvent( PlayerAnimEvent_t event, int nData )
 
 void CHL1MP_Player::GiveDefaultItems( void )
 {
-    GiveNamedItem( "weapon_hl1_crowbar" );
-    GiveNamedItem( "weapon_hl1_glock" );
+    GiveNamedItem( "weapon_crowbar" );
+    GiveNamedItem( "weapon_glock" );
 
     CBasePlayer::GiveAmmo( 68, "9mmRound" );
 }
@@ -580,7 +580,7 @@ public:
 	CNetworkVector( m_vecRagdollOrigin );
 };
 
-LINK_ENTITY_TO_CLASS( hl1mp_ragdoll_hl1, CHL1MPRagdoll );
+LINK_ENTITY_TO_CLASS( hl1mp_ragdoll, CHL1MPRagdoll );
 
 IMPLEMENT_SERVERCLASS_ST_NOBASE( CHL1MPRagdoll, DT_HL1MPRagdoll )
 	SendPropVector    ( SENDINFO( m_vecRagdollOrigin), -1,  SPROP_COORD ),
@@ -606,7 +606,7 @@ void CHL1MP_Player::CreateRagdollEntity( void )
     if ( !pRagdoll )
     {
         // Create a new one
-        pRagdoll = dynamic_cast< CHL1MPRagdoll* >( CreateEntityByName( "hl1mp_ragdoll_hl1" ) );
+        pRagdoll = dynamic_cast< CHL1MPRagdoll* >( CreateEntityByName( "hl1mp_ragdoll" ) );
     }
 
     if ( pRagdoll )

@@ -6,17 +6,17 @@
 //
 //=============================================================================//
 #include	"cbase.h"
-#include	"AI_Default.h"
-#include	"AI_Task.h"
-#include	"AI_Schedule.h"
-#include	"AI_Node.h"
-#include	"AI_Hull.h"
-#include	"AI_Hint.h"
-#include	"AI_Route.h"
+#include	"ai_default.h"
+#include	"ai_task.h"
+#include	"ai_schedule.h"
+#include	"ai_node.h"
+#include	"ai_hull.h"
+#include	"ai_hint.h"
+#include	"ai_route.h"
 #include	"soundent.h"
 #include	"game.h"
-#include	"NPCEvent.h"
-#include	"EntityList.h"
+#include	"npcevent.h"
+#include	"entitylist.h"
 #include	"activitylist.h"
 #include	"animation.h"
 #include	"basecombatweapon.h"
@@ -191,7 +191,7 @@ void CNPC_HAssassin::Precache()
 
 	PrecacheModel("models/hl1/hassassin.mdl");
 
-	UTIL_PrecacheOther( "grenade_hand_hl1" );
+	UTIL_PrecacheOther( "grenade_hand" );
 
 	PrecacheScriptSound( "HAssassin.Shot" );
 	PrecacheScriptSound( "HAssassin.Beamsound" );
@@ -536,7 +536,7 @@ void CNPC_HAssassin::HandleAnimEvent( animevent_t *pEvent )
 
 			GetAttachment( "grenadehand", vTossPos, vAngles );
 
-			CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand_hl1", vTossPos, vec3_angle );
+			CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand", vTossPos, vec3_angle );
 			if ( pGrenade )
 			{
 				pGrenade->ShootTimed( this, m_vecTossVelocity, 2.0 );

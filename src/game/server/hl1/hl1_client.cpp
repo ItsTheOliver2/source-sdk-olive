@@ -19,7 +19,7 @@
 #include "hl1_gamerules.h"
 #include "gamerules.h"
 #include "teamplay_gamerules.h"
-#include "EntityList.h"
+#include "entitylist.h"
 #include "physics.h"
 #include "game.h"
 #include "player_resource.h"
@@ -45,9 +45,9 @@ void ClientPutInServer( edict_t *pEdict, const char *playername )
 
 	// Allocate a CBasePlayer for pev, and call spawn
     if ( g_pGameRules->IsMultiplayer() )
-		pPlayer = CHL1_Player::CreatePlayer( "player_mp_hl1", pEdict );
+		pPlayer = CHL1_Player::CreatePlayer( "player_mp", pEdict );
 	else
-		pPlayer = CHL1_Player::CreatePlayer( "player_hl1", pEdict );
+		pPlayer = CHL1_Player::CreatePlayer( "player", pEdict );
 
 	pPlayer->SetPlayerName( playername );
 }

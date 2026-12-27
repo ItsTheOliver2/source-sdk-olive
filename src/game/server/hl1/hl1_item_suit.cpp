@@ -4,7 +4,7 @@
 //
 //=============================================================================//
 /*
-===== item_suit_hl1.cpp ========================================================
+===== item_suit.cpp ========================================================
 
   handling for the player's suit.
 */
@@ -57,5 +57,5 @@ public:
 	}
 };
 
-LINK_ENTITY_TO_CLASS(item_suit_hl1, CItemSuit);
-PRECACHE_REGISTER(item_suit_hl1);
+LINK_ENTITY_TO_CLASS(item_suit, CItemSuit);
+PRECACHE_REGISTER(item_suit);

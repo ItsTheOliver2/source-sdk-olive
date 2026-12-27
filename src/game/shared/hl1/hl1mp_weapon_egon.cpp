@@ -6,20 +6,20 @@
 //=============================================================================//
 
 #include "cbase.h"
-#include "NPCEvent.h"
+#include "npcevent.h"
 #include "hl1mp_basecombatweapon_shared.h"
 #include "Sprite.h"
-#include "Beam_Shared.h"
-#include "Takedamageinfo.h"
+#include "beam_shared.h"
+#include "takedamageinfo.h"
 //#include "basecombatcharacter.h"
-//#include "AI_BaseNPC.h"
+//#include "ai_basenpc.h"
 
 #ifdef CLIENT_DLL
 #include "c_baseplayer.h"
 #include "hl1/hl1_c_player.h"
 #else
 #include "player.h"
-#include "Hl1_player.h"
+#include "hl1_player.h"
 #endif
 
 //#include "player.h"
@@ -114,8 +114,8 @@ END_NETWORK_TABLE()
 BEGIN_PREDICTION_DATA( CWeaponEgon )
 END_PREDICTION_DATA()
 
-LINK_ENTITY_TO_CLASS( weapon_hl1_egon, CWeaponEgon );
-PRECACHE_WEAPON_REGISTER( weapon_hl1_egon );
+LINK_ENTITY_TO_CLASS( weapon_egon, CWeaponEgon );
+PRECACHE_WEAPON_REGISTER( weapon_egon );
 
 /*
 IMPLEMENT_SERVERCLASS_ST( CWeaponEgon, DT_WeaponEgon )

@@ -8,10 +8,10 @@
 //=============================================================================//
 
 #include "cbase.h"
-#include "NPCEvent.h"
+#include "npcevent.h"
 #include "hl1mp_basecombatweapon_shared.h"
 //#include "basecombatcharacter.h"
-//#include "AI_BaseNPC.h"
+//#include "ai_basenpc.h"
 #ifdef CLIENT_DLL
 #include "c_baseplayer.h"
 #else
@@ -86,8 +86,8 @@ BEGIN_PREDICTION_DATA( CWeaponShotgun )
 #endif
 END_PREDICTION_DATA()
 
-LINK_ENTITY_TO_CLASS( weapon_hl1_shotgun, CWeaponShotgun );
-PRECACHE_WEAPON_REGISTER(weapon_hl1_shotgun);
+LINK_ENTITY_TO_CLASS( weapon_shotgun, CWeaponShotgun );
+PRECACHE_WEAPON_REGISTER(weapon_shotgun);
 
 //IMPLEMENT_SERVERCLASS_ST( CWeaponShotgun, DT_WeaponShotgun )
 //END_SEND_TABLE()

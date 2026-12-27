@@ -16,7 +16,7 @@
 #include "ai_hull.h"
 #include "hl2_shareddefs.h"
 #include "info_camera_link.h"
-#include "Point_Camera.h"
+#include "point_camera.h"
 #include "ndebugoverlay.h"
 #include "globals.h"
 #include "ai_interactions.h"
@@ -66,8 +66,8 @@ ConVar player_showpredictedposition_timestep( "player_showpredictedposition_time
 
 ConVar sv_hl1_allowpickup( "sv_hl1_allowpickup", "0" );
 
-LINK_ENTITY_TO_CLASS( player_hl1, CHL1_Player );
-PRECACHE_REGISTER(player_hl1);
+LINK_ENTITY_TO_CLASS( player, CHL1_Player );
+PRECACHE_REGISTER(player);
 
 BEGIN_DATADESC( CHL1_Player )
 	DEFINE_FIELD( m_nControlClass, FIELD_INTEGER ),
@@ -542,7 +542,7 @@ void CHL1_Player::Spawn(void)
 		SetModel( "models/hl1/player.mdl" );
 
 	BaseClass::Spawn();
-	SetClassname( "player_hl1" );
+	SetClassname( "player" );
 
 	//
 	// Our player movement speed is set once here. This will override the cl_xxxx
@@ -711,30 +711,30 @@ void CHL1_Player::CheatImpulseCommands( int iImpulse )
 	case 101:
 		gEvilImpulse101 = true;
 		
-		GiveNamedItem( "item_suit_hl1" );
-		GiveNamedItem( "item_battery_hl1" );
-		GiveNamedItem( "weapon_hl1_crowbar" );
-		GiveNamedItem( "weapon_hl1_glock" );
-		GiveNamedItem( "ammo_9mmclip_hl1" );
-		GiveNamedItem( "weapon_hl1_shotgun" );
-		GiveNamedItem( "ammo_buckshot_hl1" );
-		GiveNamedItem( "weapon_hl1_mp5" );
-		GiveNamedItem( "ammo_9mmar_hl1" );
-		GiveNamedItem( "ammo_argrenades_hl1" );
-		GiveNamedItem( "weapon_hl1_handgrenade" );
-		GiveNamedItem( "weapon_hl1_tripmine" );
-		GiveNamedItem( "weapon_hl1_357" );
-		GiveNamedItem( "ammo_357_hl1" );
-		GiveNamedItem( "weapon_hl1_crossbow" );
-		GiveNamedItem( "ammo_crossbow_hl1" );
-		GiveNamedItem( "weapon_hl1_egon" );
-		GiveNamedItem( "weapon_hl1_gauss" );
-		GiveNamedItem( "ammo_gaussclip_hl1" );
-		GiveNamedItem( "weapon_hl1_rpg" );
-		GiveNamedItem( "ammo_rpgclip_hl1" );
-		GiveNamedItem( "weapon_hl1_satchel" );
-		GiveNamedItem( "weapon_hl1_snark" );
-		GiveNamedItem( "weapon_hl1_hornetgun" );
+		GiveNamedItem( "item_suit" );
+		GiveNamedItem( "item_battery" );
+		GiveNamedItem( "weapon_crowbar" );
+		GiveNamedItem( "weapon_glock" );
+		GiveNamedItem( "ammo_9mmclip" );
+		GiveNamedItem( "weapon_shotgun" );
+		GiveNamedItem( "ammo_buckshot" );
+		GiveNamedItem( "weapon_mp5" );
+		GiveNamedItem( "ammo_9mmar" );
+		GiveNamedItem( "ammo_argrenades" );
+		GiveNamedItem( "weapon_handgrenade" );
+		GiveNamedItem( "weapon_tripmine" );
+		GiveNamedItem( "weapon_357" );
+		GiveNamedItem( "ammo_357" );
+		GiveNamedItem( "weapon_crossbow" );
+		GiveNamedItem( "ammo_crossbow" );
+		GiveNamedItem( "weapon_egon" );
+		GiveNamedItem( "weapon_gauss" );
+		GiveNamedItem( "ammo_gaussclip" );
+		GiveNamedItem( "weapon_rpg" );
+		GiveNamedItem( "ammo_rpgclip" );
+		GiveNamedItem( "weapon_satchel" );
+		GiveNamedItem( "weapon_snark" );
+		GiveNamedItem( "weapon_hornetgun" );
 
 		gEvilImpulse101 = false;
 		break;
@@ -1936,7 +1936,7 @@ private:
 	CBasePlayer			*m_pPlayer;
 };
 
-LINK_ENTITY_TO_CLASS( player_pickup_hl1, CPlayerPickupController );
+LINK_ENTITY_TO_CLASS( player_pickup, CPlayerPickupController );
 
 //---------------------------------------------------------
 // Save/Restore

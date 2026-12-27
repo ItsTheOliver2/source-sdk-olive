@@ -6,10 +6,10 @@
 //=============================================================================//
 
 #include "cbase.h"
-#include "NPCEvent.h"
+#include "npcevent.h"
 #include "hl1mp_basecombatweapon_shared.h"
 //#include "basecombatcharacter.h"
-//#include "AI_BaseNPC.h"
+//#include "ai_basenpc.h"
 #ifdef CLIENT_DLL
 #include "hl1/hl1_c_player.h"
 #else
@@ -40,7 +40,7 @@ extern ConVar sk_plr_dmg_grenade;
 //-----------------------------------------------------------------------------
 // CHandGrenade
 //-----------------------------------------------------------------------------
-LINK_ENTITY_TO_CLASS( grenade_hand_hl1, CHandGrenade );
+LINK_ENTITY_TO_CLASS( grenade_hand, CHandGrenade );
 
 BEGIN_DATADESC( CHandGrenade )
 	DEFINE_ENTITYFUNC( BounceTouch ),
@@ -245,9 +245,9 @@ BEGIN_PREDICTION_DATA( CWeaponHandGrenade )
 #endif
 END_PREDICTION_DATA()
 
-LINK_ENTITY_TO_CLASS( weapon_hl1_handgrenade, CWeaponHandGrenade );
+LINK_ENTITY_TO_CLASS( weapon_handgrenade, CWeaponHandGrenade );
 
-PRECACHE_WEAPON_REGISTER( weapon_hl1_handgrenade );
+PRECACHE_WEAPON_REGISTER( weapon_handgrenade );
 
 //IMPLEMENT_SERVERCLASS_ST( CWeaponHandGrenade, DT_WeaponHandGrenade )
 //END_SEND_TABLE()
@@ -270,7 +270,7 @@ CWeaponHandGrenade::CWeaponHandGrenade( void )
 void CWeaponHandGrenade::Precache( void )
 {
 #ifndef CLIENT_DLL
-	UTIL_PrecacheOther( "grenade_hand_hl1" );
+	UTIL_PrecacheOther( "grenade_hand" );
 #endif
 
 	BaseClass::Precache();
@@ -341,7 +341,7 @@ void CWeaponHandGrenade::WeaponIdle( void )
 		QAngle angles;
 		VectorAngles( vecThrow, angles );
 #ifndef CLIENT_DLL
-		CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand_hl1", vecSrc, angles );
+		CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand", vecSrc, angles );
 		if ( pGrenade )
 		{
 			// always explode 3 seconds after the pin was pulled

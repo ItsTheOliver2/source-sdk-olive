@@ -7,7 +7,7 @@
 
 #include "cbase.h"
 #include "hud.h"
-#include "hl1_ClientScoreBoard.h"
+#include "hl1_clientscoreboard.h"
 #include "c_team.h"
 #include "c_playerresource.h"
 #include "c_hl1mp_player.h"
@@ -18,7 +18,7 @@
 #include <vgui/IScheme.h>
 #include <vgui/ILocalize.h>
 #include <vgui/ISurface.h>
-#include <vgui/IVgui.h>
+#include <vgui/IVGui.h>
 #include <vgui_controls/SectionedListPanel.h>
 
 #include "voice_status.h"

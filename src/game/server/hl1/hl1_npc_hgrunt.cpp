@@ -14,21 +14,21 @@
 
 #include	"cbase.h"
 #include	"beam_shared.h"
-#include	"AI_Default.h"
-#include	"AI_Task.h"
-#include	"AI_Schedule.h"
-#include	"AI_Node.h"
-#include	"AI_Hull.h"
-#include	"AI_Hint.h"
-#include	"AI_Route.h"
-#include	"AI_Squad.h"
-#include	"AI_SquadSlot.h"
-#include	"AI_Motor.h"
+#include	"ai_default.h"
+#include	"ai_task.h"
+#include	"ai_schedule.h"
+#include	"ai_node.h"
+#include	"ai_hull.h"
+#include	"ai_hint.h"
+#include	"ai_route.h"
+#include	"ai_squad.h"
+#include	"ai_squadslot.h"
+#include	"ai_motor.h"
 #include	"hl1_npc_hgrunt.h"
 #include	"soundent.h"
 #include	"game.h"
-#include	"NPCEvent.h"
-#include	"EntityList.h"
+#include	"npcevent.h"
+#include	"entitylist.h"
 #include	"activitylist.h"
 #include	"animation.h"
 #include	"engine/IEngineSound.h"
@@ -341,8 +341,8 @@ void CNPC_HGrunt::Precache()
 
 	BaseClass::Precache();
 
-	UTIL_PrecacheOther( "grenade_hand_hl1" );
-	UTIL_PrecacheOther( "grenade_mp5_hl1" );
+	UTIL_PrecacheOther( "grenade_hand" );
+	UTIL_PrecacheOther( "grenade_mp5" );
 }	
 
 //=========================================================
@@ -1047,11 +1047,11 @@ void CNPC_HGrunt::Event_Killed( const CTakeDamageInfo &info )
 	// now spawn a gun.
 	if (FBitSet( m_iWeapons, HGRUNT_SHOTGUN ))
 	{
-		 DropItem( "weapon_hl1_shotgun", vecGunPos, vecGunAngles );
+		 DropItem( "weapon_shotgun", vecGunPos, vecGunAngles );
 	}
 	else
 	{
-		 DropItem( "weapon_hl1_mp5", vecGunPos, vecGunAngles );
+		 DropItem( "weapon_mp5", vecGunPos, vecGunAngles );
 	}
 
 	if (FBitSet( m_iWeapons, HGRUNT_GRENADELAUNCHER ))
@@ -1085,7 +1085,7 @@ void CNPC_HGrunt::HandleAnimEvent( animevent_t *pEvent )
 
 		case HGRUNT_AE_GREN_TOSS:
 		{
-			CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand_hl1", GetAbsOrigin() + Vector(0,0,60), vec3_angle );
+			CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand", GetAbsOrigin() + Vector(0,0,60), vec3_angle );
 			if ( pGrenade )
 			{
 				pGrenade->ShootTimed( this, m_vecTossVelocity, 3.5 );
@@ -1108,7 +1108,7 @@ void CNPC_HGrunt::HandleAnimEvent( animevent_t *pEvent )
 
 			GetAttachment( "0", vecSrc, angAngles );
 		
-			CGrenadeMP5 * m_pMyGrenade = (CGrenadeMP5*)Create( "grenade_mp5_hl1", vecSrc, angAngles, this );
+			CGrenadeMP5 * m_pMyGrenade = (CGrenadeMP5*)Create( "grenade_mp5", vecSrc, angAngles, this );
 			m_pMyGrenade->SetAbsVelocity( m_vecTossVelocity );
 			m_pMyGrenade->SetLocalAngularVelocity( QAngle( random->RandomFloat( -100, -500 ), 0, 0 ) );
 			m_pMyGrenade->SetMoveType( MOVETYPE_FLYGRAVITY ); 
@@ -1128,7 +1128,7 @@ void CNPC_HGrunt::HandleAnimEvent( animevent_t *pEvent )
 
 		case HGRUNT_AE_GREN_DROP:
 		{
-			CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand_hl1", Weapon_ShootPosition(), vec3_angle );
+			CHandGrenade *pGrenade = (CHandGrenade*)Create( "grenade_hand", Weapon_ShootPosition(), vec3_angle );
 			if ( pGrenade )
 			{
 				pGrenade->ShootTimed( this, m_vecTossVelocity, 3.5 );

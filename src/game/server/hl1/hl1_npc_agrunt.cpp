@@ -13,20 +13,20 @@
 //=============================================================================//
 
 #include	"cbase.h"
-#include	"AI_Default.h"
-#include	"AI_Task.h"
-#include	"AI_Schedule.h"
-#include	"AI_Node.h"
-#include	"AI_Hull.h"
-#include	"AI_Hint.h"
-#include	"AI_Navigator.h"
-#include	"AI_Route.h"
-#include	"AI_Squad.h"
-#include	"AI_SquadSlot.h"
+#include	"ai_default.h"
+#include	"ai_task.h"
+#include	"ai_schedule.h"
+#include	"ai_node.h"
+#include	"ai_hull.h"
+#include	"ai_hint.h"
+#include	"ai_navigator.h"
+#include	"ai_route.h"
+#include	"ai_squad.h"
+#include	"ai_squadslot.h"
 #include	"soundent.h"
 #include	"game.h"
-#include	"NPCEvent.h"
-#include	"EntityList.h"
+#include	"npcevent.h"
+#include	"entitylist.h"
 #include	"activitylist.h"
 #include	"animation.h"
 #include	"basecombatweapon.h"
@@ -228,7 +228,7 @@ void CNPC_AlienGrunt::Precache()
 
 	iAgruntMuzzleFlash = PrecacheModel( "sprites/muz4.vmt" );
 
-	UTIL_PrecacheOther( "hornet_hl1" );
+	UTIL_PrecacheOther( "hornet" );
 
 	PrecacheScriptSound( "Weapon_Hornetgun.Single" );
 	PrecacheScriptSound( "AlienGrunt.LeftFoot" );
@@ -324,7 +324,7 @@ void CNPC_AlienGrunt::HandleAnimEvent( animevent_t *pEvent )
 			te->Sprite( filter, 0.0,
 				&vecArmPos, iAgruntMuzzleFlash, random->RandomFloat( 0.4, 0.8 ), 128 );
 
-			CBaseEntity *pHornet = CBaseEntity::Create( "hornet_hl1", vecArmPos, QAngle( 0, 0, 0 ), this );
+			CBaseEntity *pHornet = CBaseEntity::Create( "hornet", vecArmPos, QAngle( 0, 0, 0 ), this );
 
 			Vector vForward;
 			AngleVectors( angDir, &vForward );
