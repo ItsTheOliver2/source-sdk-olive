@@ -1,0 +1,26 @@
+name: Windows DLLs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [portal-singleplayer]
+    paths:
+      - .github/workflows/windows-dlls.yml
+      - windows-build.txt
+      - ci_windows.py
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with UltraDLL
+        run: python ci_windows.py
+      - name: Upload DLLs and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-dlls
+          path: out/
+          if-no-files-found: warn

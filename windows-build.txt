@@ -1,0 +1,4 @@
+# One build per line, using the numbers from ultradll.py, in priority order.
+# 1 = Half-Life 2, 2 = Episodes, 3 = Portal, 4 = CS:S weapons, 5 = Half-Life: Source (alone)
+3 4
+5
