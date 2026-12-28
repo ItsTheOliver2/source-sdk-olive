@@ -40,6 +40,9 @@ def build(picks, out):
         shutil.copy(dll, out)
     if os.path.exists(log):
         shutil.copy(log, out)
+    sln = u.SRC + '/ultradll.sln'
+    if os.path.exists(sln):
+        shutil.copy(sln, out)
     built = all(os.path.exists(f'{out}/{name}.dll') for name in ('client', 'server'))
     if code or not built:
         print(f'BUILD FAILED. The log is at {out}/{os.path.basename(log)}')
