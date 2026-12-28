@@ -4,6 +4,7 @@ Needs no Steam or game content: it only compiles."""
 import glob, os, shutil, sys
 
 os.environ.setdefault('STEAM_COMMON', 'C:/no-steam-here')
+os.environ['_CL_'] = '/WX-'
 import ultradll as u
 
 def build(picks, out):
