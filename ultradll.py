@@ -245,6 +245,22 @@ def build_linux():
     code = subprocess.run(['./buildhl2_32'], cwd=SRC).returncode
     return code, SRC + '/buildhl2_32.log'
 
+def add_solution_configs(sln):
+    """VPC writes no Global section, so MSBuild would build none of the projects."""
+    with open(sln, encoding='utf-8-sig', newline='') as f:
+        text = f.read()
+    if 'GlobalSection' in text:
+        return
+    guids = re.findall(r'(?m)^Project\(.*"(\{[0-9A-F-]+\})"\r?$', text)
+    lines = ['Global', '\tGlobalSection(SolutionConfigurationPlatforms) = preSolution',
+             '\t\tRelease|Win32 = Release|Win32', '\tEndGlobalSection',
+             '\tGlobalSection(ProjectConfigurationPlatforms) = postSolution']
+    for guid in guids:
+        lines += [f'\t\t{guid}.Release|Win32.{key} = Release|Win32' for key in ('ActiveCfg', 'Build.0')]
+    lines += ['\tEndGlobalSection', 'EndGlobal', '']
+    with open(sln, 'a', encoding='utf-8', newline='\r\n') as f:
+        f.write('\n'.join(lines))
+
 def build_windows():
     vswhere = os.path.join(os.environ.get('ProgramFiles(x86)', 'C:/Program Files (x86)'),
                            'Microsoft Visual Studio/Installer/vswhere.exe')
@@ -259,6 +275,7 @@ def build_windows():
     code = subprocess.run([SRC + '/devtools/bin/vpc.exe', '/hl2', '+game', '/mksln',
                            'ultradll.sln'], cwd=SRC).returncode
     if code == 0:
+        add_solution_configs(SRC + '/ultradll.sln')
         code = subprocess.run([found.splitlines()[0], 'ultradll.sln', '/m', '/t:Rebuild',
                                '/p:Configuration=Release', '/p:PlatformToolset=v143', '/fl', f'/flp:logfile={log}'],
                               cwd=SRC).returncode
