@@ -8,6 +8,7 @@ on:
       - .github/workflows/windows-dlls.yml
       - windows-build.txt
       - ci_windows.py
+      - ultradll.py
 
 jobs:
   build:
