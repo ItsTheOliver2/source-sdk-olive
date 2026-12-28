@@ -50,7 +50,17 @@ def build(picks, out):
         return False
     return True
 
+def register_vc_projects():
+    """The bundled VPC needs this key to write a solution; VS2022 lacks it."""
+    import winreg
+    path = (r'SOFTWARE\Microsoft\VisualStudio\12.0\Projects'
+            r'\{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}')
+    access = winreg.KEY_WRITE | winreg.KEY_WOW64_32KEY  # vpc.exe is 32-bit
+    with winreg.CreateKeyEx(winreg.HKEY_LOCAL_MACHINE, path, 0, access) as key:
+        winreg.SetValueEx(key, 'DefaultProjectExtension', 0, winreg.REG_SZ, 'vcxproj')
+
 def main():
+    register_vc_projects()
     with open(u.REPO + '/windows-build.txt') as f:
         builds = [line.split() for line in f if line.strip() and not line.startswith('#')]
     results = [build(picks, f'{u.REPO}/out/{"-".join(picks)}') for picks in builds]

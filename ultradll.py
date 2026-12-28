@@ -260,7 +260,7 @@ def build_windows():
                            'ultradll.sln'], cwd=SRC).returncode
     if code == 0:
         code = subprocess.run([found.splitlines()[0], 'ultradll.sln', '/m', '/t:Rebuild',
-                               '/p:Configuration=Release', '/fl', f'/flp:logfile={log}'],
+                               '/p:Configuration=Release', '/p:PlatformToolset=v143', '/fl', f'/flp:logfile={log}'],
                               cwd=SRC).returncode
     return code, log
 
