@@ -9,6 +9,8 @@ on:
       - windows-build.txt
       - ci_windows.py
       - ultradll.py
+      - src/public/typeinfo.h
+      - src/public/tier0/memoverride.cpp
 
 jobs:
   build:
