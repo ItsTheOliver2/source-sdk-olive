@@ -146,6 +146,7 @@ ALLOC_CALL void *calloc( size_t nCount, size_t nElementSize )
 //-----------------------------------------------------------------------------
 // Non-standard MSVC functions that we're going to override to call our allocator
 //-----------------------------------------------------------------------------
+#if !defined(_MSC_VER) || _MSC_VER < 1900
 extern "C"
 {
 
@@ -301,6 +302,7 @@ int __cdecl _heapwalk( _HEAPINFO * )
 #endif
 
 } // end extern "C"
+#endif
 
 
 //-----------------------------------------------------------------------------
@@ -408,6 +410,7 @@ void __cdecl operator delete[]( void *pMem )
 // NOTE: These have to be here for release + debug builds in case we
 // link to a debug static lib!!!
 //-----------------------------------------------------------------------------
+#if !defined(_MSC_VER) || _MSC_VER < 1900
 #ifndef _STATIC_LINKED
 #ifdef _WIN32
 
@@ -604,6 +607,7 @@ ALLOC_CALL void * __cdecl _aligned_offset_recalloc( void * memblock, size_t coun
 #endif
 
 } // end extern "C"
+#endif
 
 
 //-----------------------------------------------------------------------------
