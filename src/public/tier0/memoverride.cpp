@@ -977,7 +977,7 @@ int __cdecl _CrtReportBlockType(const void * pUserData)
 #endif
 
 // Extras added prevent dbgheap.obj from being included - DAL
-#ifdef _WIN32
+#if defined(_WIN32) && (!defined(_MSC_VER) || _MSC_VER < 1900)
 
 extern "C"
 {
@@ -1162,6 +1162,7 @@ wchar_t * __cdecl _wcsdup ( const wchar_t * string )
 }
 
 } // end extern "C"
+#endif
 
 #if _MSC_VER >= 1400
 
