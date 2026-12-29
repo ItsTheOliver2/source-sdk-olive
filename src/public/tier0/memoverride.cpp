@@ -977,8 +977,8 @@ int __cdecl _CrtReportBlockType(const void * pUserData)
 #endif
 
 // Extras added prevent dbgheap.obj from being included - DAL
-#if defined(_WIN32) && (!defined(_MSC_VER) || _MSC_VER < 1900)
-#if !defined(STEAM) && !defined(NO_MALLOC_OVERRIDE)
+#ifdef _WIN32
+#if _MSC_VER < 1900 && !defined(STEAM) && !defined(NO_MALLOC_OVERRIDE)
 
 extern "C"
 {
@@ -1658,6 +1658,6 @@ namespace _NATIVE_STARTUP_NAMESPACE
 
 #endif // _MSC_VER >= 1400
 
-#endif // !STEAM && !NO_MALLOC_OVERRIDE
+#endif // pre-UCRT, non-Steam builds
 
 #endif // _WIN32
