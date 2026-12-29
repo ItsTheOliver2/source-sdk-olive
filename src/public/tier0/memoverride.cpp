@@ -1163,6 +1163,7 @@ wchar_t * __cdecl _wcsdup ( const wchar_t * string )
 }
 
 } // end extern "C"
+#endif
 
 #if _MSC_VER >= 1400
 
@@ -1316,6 +1317,7 @@ SIZE_T WINAPI XMemSize( PVOID pAddress, DWORD dwAllocAttributes )
 #define MAX_MODIFIER_LEN    0   /* max modifier name length - n/a */
 #define MAX_LC_LEN          (MAX_LANG_LEN+MAX_CTRY_LEN+MAX_MODIFIER_LEN+3)
 
+#if _MSC_VER < 1900 && !defined(STEAM) && !defined(NO_MALLOC_OVERRIDE)
 #if _MSC_VER >= 1700 // VS 11
 // Copied from C:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\crt\src\mtdll.h
 #ifndef _SETLOC_STRUCT_DEFINED
@@ -1656,8 +1658,8 @@ namespace _NATIVE_STARTUP_NAMESPACE
 }
 #pragma warning(pop)
 
-#endif // _MSC_VER >= 1400
-
 #endif // pre-UCRT, non-Steam builds
+
+#endif // _MSC_VER >= 1400
 
 #endif // _WIN32
