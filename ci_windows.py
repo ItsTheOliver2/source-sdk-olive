@@ -5,6 +5,7 @@ import glob, os, shutil, sys
 
 os.environ.setdefault('STEAM_COMMON', 'C:/no-steam-here')
 os.environ['_CL_'] = '/WX-'
+# src/public/typeinfo.h stands in for the header newer MSVC dropped.
 import ultradll as u
 
 def build(picks, out):
