@@ -978,6 +978,7 @@ int __cdecl _CrtReportBlockType(const void * pUserData)
 
 // Extras added prevent dbgheap.obj from being included - DAL
 #if defined(_WIN32) && (!defined(_MSC_VER) || _MSC_VER < 1900)
+#if !defined(STEAM) && !defined(NO_MALLOC_OVERRIDE)
 
 extern "C"
 {
@@ -1162,7 +1163,6 @@ wchar_t * __cdecl _wcsdup ( const wchar_t * string )
 }
 
 } // end extern "C"
-#endif
 
 #if _MSC_VER >= 1400
 
