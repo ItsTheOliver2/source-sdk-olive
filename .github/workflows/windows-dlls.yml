@@ -11,6 +11,7 @@ on:
       - ultradll.py
       - src/public/typeinfo.h
       - src/public/tier0/memoverride.cpp
+      - src/vpc_scripts/source_dll_win32_base.vpc
 
 jobs:
   build:
