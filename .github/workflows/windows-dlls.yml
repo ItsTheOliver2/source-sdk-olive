@@ -8,6 +8,7 @@ on:
       - .github/workflows/windows-dlls.yml
       - windows-build.txt
       - ci_windows.py
+      - fix_hl1.py
       - ultradll.py
       - src/public/typeinfo.h
       - src/public/tier0/memoverride.cpp

@@ -121,7 +121,8 @@ def project(side):
                          'hl2\\c_basehelicopter.cpp', 'hl2\\c_corpse.cpp',
                          '..\\shared\\predicted_viewmodel.cpp'),
               'server': ('actanimating.cpp', 'hl2\\grenade_beam.cpp', 'hl2\\grenade_homer.cpp',
-                         '..\\shared\\predicted_viewmodel.cpp')}[side]
+                         '..\\shared\\predicted_viewmodel.cpp',
+                         '..\\shared\\hl2\\basehlcombatweapon_shared.cpp')}[side]
     lines += [f'\t\t$File\t"{name}"' for name in needed]
     end = text.rindex('}')
     return text[:end] + '\t$Folder\t"HL1"\n\t{\n' + '\n'.join(lines) + '\n\t}\n' + text[end:]
